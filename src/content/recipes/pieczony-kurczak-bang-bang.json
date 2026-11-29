@@ -1,0 +1,183 @@
+{
+  "id": "pieczony-kurczak-bang-bang",
+  "slug": "pieczony-kurczak-bang-bang",
+  "title": "Pieczony kurczak Bang Bang",
+  "summary": "Soczyste udka z kurczaka pieczone w kremowo-pikantnej glazurze bang bang na bazie majonezu, słodkiego chili i limonki. Błyskawiczny obiad z piekarnika, który zachwyca chrupiącym, skarmelizowanym wierzchem.",
+  "category": "Dania główne",
+  "tags": [
+    "kurczak",
+    "kuchnia azjatycka",
+    "danie z piekarnika",
+    "szybki obiad",
+    "glazura"
+  ],
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 25,
+  "totalTimeMinutes": 35,
+  "servings": 4.0,
+  "difficulty": "Łatwy",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Sos Bang Bang",
+      "items": [
+        {
+          "name": "majonez z całych jaj",
+          "amount": 250.0,
+          "unit": "g",
+          "notes": "najlepiej gęsty, dobrej jakości"
+        },
+        {
+          "name": "słodki sos chili",
+          "amount": 60.0,
+          "unit": "g"
+        },
+        {
+          "name": "ostry sos chili lub sriracha",
+          "amount": 1.0,
+          "unit": "łyżka",
+          "notes": "opcjonalnie, do smaku"
+        },
+        {
+          "name": "miód",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "świeży sok z limonki",
+          "amount": 1.0,
+          "unit": "łyżka"
+        }
+      ]
+    },
+    {
+      "groupName": "Kurczak i marynata",
+      "items": [
+        {
+          "name": "filety z udek kurczaka bez kości",
+          "amount": 600.0,
+          "unit": "g",
+          "notes": "ze skórą lub bez"
+        },
+        {
+          "name": "słodka papryka w proszku",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "cebula w proszku",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "świeżo mielony czarny pieprz",
+          "amount": 0.25,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "sos sojowy",
+          "amount": 1.0,
+          "unit": "łyżka",
+          "notes": "lub tamari w wersji bezglutenowej"
+        },
+        {
+          "name": "cukier brązowy",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "oliwa z oliwek",
+          "amount": 1.0,
+          "unit": "łyżka"
+        }
+      ]
+    },
+    {
+      "groupName": "Do podania",
+      "items": [
+        {
+          "name": "ugotowany ryż jaśminowy lub basmati",
+          "notes": "do podania"
+        },
+        {
+          "name": "czerwona kapusta",
+          "amount": 75.0,
+          "unit": "g",
+          "notes": "cienko poszatkowana"
+        },
+        {
+          "name": "marchew",
+          "amount": 2.0,
+          "unit": "szt.",
+          "notes": "starta lub pokrojona w słupki julienne"
+        },
+        {
+          "name": "ogórek",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "pokrojony w cienkie plasterki"
+        },
+        {
+          "name": "cebula dymka ze szczypiorkiem",
+          "amount": 2.0,
+          "unit": "szt.",
+          "notes": "drobno posiekana"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie sosu Bang Bang",
+      "instruction": "W misce połącz majonez, słodki sos chili, miód, sok z limonki oraz opcjonalnie ostry sos chili (jeśli wolisz pikantniejszą wersję). Wymieszaj trzepaczką lub łyżką na jednolity, kremowy sos.",
+      "tip": "Odmierz około 60 g sosu do posmarowania kurczaka, a resztę zachowaj w lodówce do polania gotowego dania przed podaniem."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Przygotowanie mięsa i rozgrzanie piekarnika",
+      "instruction": "Rozgrzej piekarnik do 200°C. Oczyszczone kawałki udek kurczaka delikatnie rozbij tłuczkiem przez folię spożywczą, aby miały równomierną grubość na całej powierzchni.",
+      "tip": "Wyrównanie grubości mięsa zapewnia idealnie równomierne dopieczenie bez przesuszania cieńszych partii."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Marynowanie kurczaka",
+      "instruction": "Włóż mięso do miski. Dodaj oliwę z oliwek, sos sojowy, brązowy cukier, słodką paprykę, cebulę w proszku oraz czarny pieprz. Dokładnie wetrzyj marynatę w każdy kawałek mięsa.",
+      "tip": "Kurczaka możesz zamarynować tuż przed pieczeniem lub przygotować wcześniej i trzymać w lodówce pod przykryciem do 24 godzin."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Układanie i nakładanie glazury",
+      "instruction": "Blachę wyłóż papierem do pieczenia. Ułóż zamarynowane kawałki kurczaka w jednej warstwie z zachowaniem odstępów. Wierzch każdego kawałka obficie posmaruj odłożoną wcześniej porcją sosu bang bang (ok. 60 g).",
+      "tip": "Dzięki zawartości tłuszczu w majonezie mięso nie wysycha, a cukry z sosu chili pięknie się karmelizują."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Pieczenie",
+      "instruction": "Wstaw blachę do nagrzanego piekarnika i piecz przez około 22–25 minut, aż mięso będzie w pełni upieczone, a wierzch zacznie się apetycznie rumienić.",
+      "tip": "Jeśli sos nie zbrązowiał wystarczająco, przełącz piekarnik na funkcję grilla na ostatnie 2–3 minuty pieczenia, uważnie pilnując, by glazura się nie przypaliła.",
+      "imageUrl": "https://simplehomeedit.com/wp-content/uploads/2024/02/bang-bang-chicken-16.webp"
+    },
+    {
+      "stepNumber": 6,
+      "title": "Krojenie i skomponowanie misek",
+      "instruction": "Po wyjęciu z piekarnika daj mięsu odpocząć przez 3–5 minut, po czym pokrój je w grubsze plastry. Rozłóż do misek porcje ugotowanego ryżu, poszatkowaną kapustę, ogórka i marchewkę. Na wierzchu ułóż ciepłego kurczaka, polej obficie pozostałym sosem bang bang i posyp posiekaną dymką."
+    }
+  ],
+  "chefTips": [
+    "Możesz użyć filetów z piersi kurczaka zamiast udek – pamiętaj o rozbiciu ich na równą grubość i skróceniu czasu pieczenia do około 18–20 minut, aby nie straciły soczystości.",
+    "Zamiast pieczenia w piekarniku możesz wykorzystać frytkownicę beztłuszczową (air fryer) – piecz w temperaturze 190°C przez ok. 15–18 minut.",
+    "W wersji bezglutenowej wystarczy zastąpić tradycyjny sos sojowy sosem tamari oraz upewnić się, że wybrany słodki sos chili nie zawiera dodatku mąki pszennej."
+  ],
+  "sourceUrl": "https://simplehomeedit.com/recipe/bang-bang-chicken/?fbclid=IwY2xjawV5cclleHRuA2FlbQIxMABwZG9mAWJyaWQRMWlRTHZ3YVp3c2FLcnE4VHlzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfvXN7Ia02q2KUK_pcSDubbUebZ97T2nr5HWzFigIduie2-qCqNpe2bu2Nh8g_https://simplehomeedit.com/recipe/bang-bang-chicken/?fbclid=IwY2xjawV5cclleHRuA2FlbQIxMABwZG9mAWJyaWQRMWlRTHZ3YVp3c2FLcnE4VHlzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfvXN7Ia02q2KUK_pcSDubbUebZ97T2nr5HWzFigIduie2-qCqNpe2bu2Nh8g_aem_oyn-AIUhTIsdpUOOhnguTgaem_oyn-AIUhTIsdpUOOhnguTg",
+  "sourceDomain": "simplehomeedit.com",
+  "originalLanguage": "en",
+  "createdAt": "2026-11-29T21:08:10.731Z",
+  "images": [
+    {
+      "url": "https://simplehomeedit.com/wp-content/uploads/2024/02/bang-bang-chicken-16.webp",
+      "caption": "Pieczony kurczak Bang Bang podany w misce z ryżem i świeżymi warzywami",
+      "isMain": true
+    }
+  ]
+}
