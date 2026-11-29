@@ -1,0 +1,164 @@
+{
+  "id": "kurczak-curry-z-warzywami-i-ryzem",
+  "slug": "kurczak-curry-z-warzywami-i-ryzem",
+  "title": "Kurczak curry z warzywami i ryżem",
+  "summary": "Szybki, kolorowy i pełen smaku pomysł na obiad w klimacie kuchni azjatyckiej. Soczyste kawałki kurczaka w kremowym sosie kokosowym z warzywami i ryżem.",
+  "category": "Dania główne",
+  "tags": [
+    "kurczak",
+    "curry",
+    "kuchnia tajska",
+    "szybki obiad",
+    "dania główne"
+  ],
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 25,
+  "servings": 2.0,
+  "difficulty": "Łatwy",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Składniki główne",
+      "items": [
+        {
+          "name": "pojedynczy filet kurczaka",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "oczyszczony z błonek i pokrojony na ok. 2 cm kawałki"
+        },
+        {
+          "name": "olej roślinny",
+          "amount": 2.0,
+          "unit": "łyżki"
+        },
+        {
+          "name": "czerwona pasta curry",
+          "amount": 2.0,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "ząbek czosnku",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "pokrojony na cienkie plasterki"
+        },
+        {
+          "name": "cebula",
+          "amount": 0.5,
+          "unit": "szt.",
+          "notes": "pokrojona w piórka"
+        },
+        {
+          "name": "czerwona papryka",
+          "amount": 0.5,
+          "unit": "szt.",
+          "notes": "pokrojona na ok. 2 cm kawałki"
+        },
+        {
+          "name": "zielona fasolka lub groszek cukrowy",
+          "amount": 0.67,
+          "unit": "szklanki",
+          "notes": "może być mrożona"
+        },
+        {
+          "name": "mleko kokosowe",
+          "amount": 200.0,
+          "unit": "ml"
+        },
+        {
+          "name": "cukier",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "sos rybny lub sojowy",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "liście kafiru lub liście bazylii",
+          "amount": 2.0,
+          "unit": "szt.",
+          "notes": "opcjonalnie"
+        }
+      ]
+    },
+    {
+      "groupName": "Do podania",
+      "items": [
+        {
+          "name": "ryż jaśminowy",
+          "notes": "ugotowany"
+        },
+        {
+          "name": "świeża kolendra"
+        },
+        {
+          "name": "limonka"
+        },
+        {
+          "name": "świeże chili",
+          "notes": "opcjonalnie"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie składników",
+      "instruction": "Mięso kurczaka oczyść z błonek i pokrój na ok. 2 cm kawałki. Czosnek pokrój na cienkie plasterki, cebulę w piórka, a paprykę na ok. 2 cm kawałki."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Podgotowanie fasolki",
+      "instruction": "Fasolkę podgotuj na parze, na sitku nad gotującą się wodą na ryż, przez około 5 minut, przykrywając naczynie pokrywką.",
+      "tip": "Możesz użyć fasolki mrożonej."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Smażenie curry i kurczaka",
+      "instruction": "W woku lub na patelni rozgrzej olej, dodaj pastę curry i podsmażaj przez 30 sekund. Dodaj czosnek i podsmażaj kolejne 30 sekund. Następnie wrzuć kawałki kurczaka i podsmażaj całość przez około 2 minuty."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Dodanie warzyw i mleka kokosowego",
+      "instruction": "Dodaj cebulę i paprykę, podsmażaj przez około 2 minuty. Dorzuć podgotowaną na parze fasolkę, zalej całość mlekiem kokosowym. Dodaj cukier, sos rybny oraz opcjonalnie liście kafiru lub bazylii, wymieszaj i gotuj, aż sos nieco odparuje przez około 5-6 minut."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Podanie",
+      "instruction": "Gotowe kurczak curry podawaj z ugotowanym ryżem jaśminowym, posypane świeżą kolendrą, skropione sokiem z limonki i opcjonalnie posypane świeżym chili."
+    }
+  ],
+  "chefTips": [
+    "Zamiast gotowej pasty ze sklepu możesz przygotować własną, łącząc drobno posiekane pół papryczki chili bez pestek, starty ząbek czosnku, 2 łyżeczki startego imbiru, sporą szczyptę kminu rzymskiego, kolendry i kurkumy, skórkę otartą z połowy limonki oraz 1 łyżkę oleju roślinnego."
+  ],
+  "sourceUrl": "https://www.kwestiasmaku.com/kuchnia_polska/kurczak/kurczak_curry/przepis.html",
+  "sourceDomain": "kwestiasmaku.com",
+  "originalLanguage": "pl",
+  "createdAt": "2026-11-29T14:42:17.404Z",
+  "images": [
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/kurczak_curry_z_warzywami_00_0.jpg",
+      "caption": "Kurczak curry z warzywami i ryżem - widok ogólny",
+      "isMain": true
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/kurczak_curry_z_warzywami.jpg",
+      "caption": "Wpis na blogu",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/kurczak_curry_z_warzywami_01_0.jpg",
+      "caption": "Kurczak curry z warzywami i ryżem",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/kurczak_curry_z_warzywami_02_0.jpg",
+      "caption": "Kurczak curry z warzywami i ryżem podany na talerzu",
+      "isMain": false
+    }
+  ]
+}
