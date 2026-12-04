@@ -1,0 +1,234 @@
+{
+  "id": "sernik-krolewski-z-beza",
+  "slug": "sernik-krolewski-z-beza",
+  "title": "Sernik Królewski z bezą",
+  "summary": "Wytworny i kremowy sernik na czekoladowo-orzechowym spodzie brownie, przełożony dżemem pomarańczowym i zwieńczony chrupiącą bezą z orzechami włoskimi.",
+  "category": "Desery i wypieki",
+  "tags": [
+    "sernik",
+    "ciasto świąteczne",
+    "beza",
+    "mascarpone",
+    "czekolada"
+  ],
+  "prepTimeMinutes": 35,
+  "cookTimeMinutes": 145,
+  "totalTimeMinutes": 180,
+  "servings": 12.0,
+  "difficulty": "Średni",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Spód czekoladowo-orzechowy",
+      "items": [
+        {
+          "name": "czekolada gorzka lub deserowa",
+          "amount": 70.0,
+          "unit": "g",
+          "notes": "połamana w kostkę"
+        },
+        {
+          "name": "masło",
+          "amount": 70.0,
+          "unit": "g",
+          "notes": "miękkie, pokrojone"
+        },
+        {
+          "name": "cukier",
+          "amount": 4.0,
+          "unit": "łyżki"
+        },
+        {
+          "name": "jajko",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "w temperaturze pokojowej"
+        },
+        {
+          "name": "mąka pszenna",
+          "amount": 40.0,
+          "unit": "g",
+          "notes": "przesiana"
+        },
+        {
+          "name": "soda oczyszczona",
+          "amount": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "mielone orzechy włoskie lub migdały",
+          "amount": 4.0,
+          "unit": "łyżki"
+        }
+      ]
+    },
+    {
+      "groupName": "Masa serowa",
+      "items": [
+        {
+          "name": "twaróg tłusty zmielony (lub z wiaderka dobrej jakości)",
+          "amount": 500.0,
+          "unit": "g",
+          "notes": "w temperaturze pokojowej"
+        },
+        {
+          "name": "ser mascarpone",
+          "amount": 500.0,
+          "unit": "g",
+          "notes": "w temperaturze pokojowej"
+        },
+        {
+          "name": "mąka ziemniaczana",
+          "amount": 3.0,
+          "unit": "łyżki"
+        },
+        {
+          "name": "cukier",
+          "amount": 1.0,
+          "unit": "szklanka",
+          "notes": "ok. 200 g"
+        },
+        {
+          "name": "cukier wanilinowy lub ekstrakt waniliowy",
+          "amount": 3.0,
+          "unit": "łyżki",
+          "notes": "lub 2 łyżeczki ekstraktu"
+        },
+        {
+          "name": "jajka",
+          "amount": 5.0,
+          "unit": "szt.",
+          "notes": "w temperaturze pokojowej"
+        },
+        {
+          "name": "żółtka jaj",
+          "amount": 2.0,
+          "unit": "szt.",
+          "notes": "białka odłożyć do bezy"
+        },
+        {
+          "name": "śmietanka kremówka 30% lub 36%",
+          "amount": 80.0,
+          "unit": "ml",
+          "notes": "ok. 1/3 szklanki, w temperaturze pokojowej"
+        },
+        {
+          "name": "kandyzowana skórka pomarańczowa",
+          "amount": 40.0,
+          "unit": "g",
+          "notes": "ok. 1/4 szklanki"
+        },
+        {
+          "name": "rodzynki",
+          "amount": 40.0,
+          "unit": "g",
+          "notes": "ok. 1/4 szklanki, drobno posiekane"
+        }
+      ]
+    },
+    {
+      "groupName": "Wierzch i beza",
+      "items": [
+        {
+          "name": "dżem pomarańczowy",
+          "amount": 1.0,
+          "unit": "słoiczek",
+          "notes": "ok. 200–250 g"
+        },
+        {
+          "name": "białka jaj",
+          "amount": 2.0,
+          "unit": "szt.",
+          "notes": "pozostałe z masy serowej"
+        },
+        {
+          "name": "cukier drobny",
+          "amount": 120.0,
+          "unit": "g"
+        },
+        {
+          "name": "mąka ziemniaczana",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "orzechy włoskie",
+          "amount": 50.0,
+          "unit": "g",
+          "notes": "grubo posiekane, do posypania"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie formy i spodu",
+      "instruction": "Piekarnik nagrzej do 180°C. Dno tortownicy o średnicy 24 cm wyłóż papierem do pieczenia, zapinając obręcz tak, by papier wystawał na zewnątrz. Boki formy posmaruj cienką warstwą masła. W małym rondelku na minimalnym ogniu rozpuść połamaną czekoladę z masłem i cukrem, cały czas mieszając, po czym zdejmij z ognia i przestudź.",
+      "tip": "Uważaj, by nie przegrzać czekolady – ma się jedynie łagodnie rozpuścić i połączyć z masłem."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Wymieszanie i podpieczenie spodu",
+      "instruction": "Do miski wbij jajko, dodaj przestudzoną masę czekoladową i energicznie wymieszaj rózgą. Wsyp przesianą mąkę z sodą, wymieszaj, a na końcu wmieszaj mielone orzechy lub migdały. Wyłóż ciasto na dno tortownicy, wyrównaj powierzchnię i wstaw do nagrzanego piekarnika. Piecz przez 8–9 minut. Po upieczeniu wyjmij formę, nie wyłączając piekarnika."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Przygotowanie masy serowej",
+      "instruction": "Do dużej misy miksera włóż zmielony twaróg, mascarpone, mąkę ziemniaczaną, cukier oraz cukier wanilinowy. Miksuj na najniższych obrotach przez 1–2 minuty do uzyskania gładkiej masy. Następnie wbijaj po jednym jajku, miksując na małych obrotach przez ok. 15 sekund po każdym dodaniu. Na końcu dodaj 2 żółtka oraz śmietankę kremówkę i zmiksuj krótko, tylko do połączenia składników. Delikatnie wmieszaj szpatułką posiekane rodzynki i skórkę pomarańczową.",
+      "tip": "Masy serowej nie należy napowietrzać zbyt szybkim miksowaniem, dzięki czemu sernik po upieczeniu nie opadnie i pozostanie równy."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Pieczenie sernika",
+      "instruction": "Wylej masę serową na podpieczony spód. Wstaw tortownicę do piekarnika nagrzanego do 180°C i piecz przez 15 minut. Po tym czasie zmniejsz temperaturę do 120°C i piecz przez kolejne 60 minut."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Ubijanie bezy",
+      "instruction": "Na około 15 minut przed końcem pieczenia sernika zacznij przygotowywać bezę. Białka ubij w czystej misce na sztywną pianę. Stopniowo, po łyżce, dodawaj cukier, długo i dokładnie miksując po każdej porcji, aż beza będzie gęsta i lśniąca. Na koniec wsyp łyżeczkę mąki ziemniaczanej i krótko zmiksuj."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Nałożenie dżemu, bezy i orzechów",
+      "instruction": "Ostrożnie wysuń sernik z piekarnika. Rozprowadź delikatnie dżem pomarańczowy na całej powierzchni ciasta, a następnie wyłóż ubitą bezę i posyp ją posiekanymi orzechami włoskimi. Wstaw ponownie do piekarnika w temperaturze 120°C i piecz przez 30 minut. Następnie zmniejsz temperaturę do 100°C i susz bezę przez kolejne 30 minut."
+    },
+    {
+      "stepNumber": 7,
+      "title": "Studzenie i schłodzenie",
+      "instruction": "Wyjmij sernik z piekarnika i całkowicie ostudź go w temperaturze pokojowej. Następnie delikatnie obkrój nożem brzegi przy samej ściance tortownicy i zdejmij obręcz. Wstaw ciasto (bez przykrycia i bez formy) do lodówki na minimum 8 godzin, a najlepiej na całą noc.",
+      "tip": "Krój sernik ostrym, długim nożem zanurzanym na kilka sekund w gorącej wodzie i wycieranym do sucha przed każdym cięciem."
+    }
+  ],
+  "chefTips": [
+    "Wszystkie składniki do masy serowej (twaróg, mascarpone, jajka, śmietanka) muszą mieć bezwzględnie temperaturę pokojową – wyjmij je z lodówki co najmniej 2 godziny przed pieczeniem, aby uniknąć zwarzenia masy.",
+    "Jeśli rodzynki są mocno wysuszone, zalej je na 10 minut gorącą wodą, a następnie dokładnie osusz na papierowym ręczniku przed dodaniem do sera.",
+    "Chłodzenie w lodówce bez przykrycia zapobiega zmiękczeniu chrupiącej bezy od skraplającej się wilgoci."
+  ],
+  "sourceUrl": "https://www.kwestiasmaku.com/desery/serniki/sernik_krolewski/przepis.html",
+  "sourceDomain": "kwestiasmaku.com",
+  "originalLanguage": "pl",
+  "createdAt": "2026-12-04T07:14:05.869Z",
+  "images": [
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/sernik_krolewski_00.jpg",
+      "caption": "Sernik Królewski z chrupiącą bezą i orzechami",
+      "isMain": true
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/sernik_krolewski_02.jpg",
+      "caption": "Porcja sernika królewskiego na talerzu",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/sernik_krolewski_01.jpg",
+      "caption": "Zbliżenie na kremowe wnętrze i spód brownie",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/sernik_krolewski_03.jpg",
+      "caption": "Kawałek sernika królewskiego z widocznymi warstwami",
+      "isMain": false
+    }
+  ]
+}
