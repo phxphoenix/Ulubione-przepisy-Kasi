@@ -1,0 +1,156 @@
+{
+  "id": "lazania-z-pierozkow-wonton-na-parze-dumpling-lasagna",
+  "slug": "lazania-z-pierozkow-wonton-na-parze-dumpling-lasagna",
+  "title": "Lazania z pierożków wonton na parze (Dumpling Lasagna)",
+  "summary": "Niezwykle pomysłowa, ekspresowa alternatywa dla klasycznych pierożków na parze. Warstwy aromatycznego wieprzowego farszu i ciasta wonton przygotowane w kokilkach.",
+  "category": "Dania główne",
+  "tags": [
+    "wonton",
+    "kuchnia azjatycka",
+    "na parze",
+    "wieprzowina",
+    "danie jednogarnkowe",
+    "szybki obiad"
+  ],
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 20,
+  "totalTimeMinutes": 35,
+  "servings": 2.0,
+  "difficulty": "Łatwy",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Farsz wieprzowy",
+      "items": [
+        {
+          "name": "mielona wieprzowina",
+          "amount": 300.0,
+          "unit": "g"
+        },
+        {
+          "name": "dymka ze szczypiorkiem",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "drobno posiekana"
+        },
+        {
+          "name": "czosnek",
+          "amount": 1.0,
+          "unit": "ząbek",
+          "notes": "przeciśnięty przez praskę"
+        },
+        {
+          "name": "świeży imbir",
+          "amount": 1.0,
+          "unit": "łyżeczka",
+          "notes": "starty na drobnej tarce"
+        },
+        {
+          "name": "skrobia kukurydziana",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "jasny sos sojowy",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "ciemny sos sojowy",
+          "amount": 0.5,
+          "unit": "łyżki"
+        },
+        {
+          "name": "sos ostrygowy",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "olej sezamowy",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "mirin lub wino Shaoxing",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "zimna woda",
+          "amount": 2.0,
+          "unit": "łyżki"
+        },
+        {
+          "name": "sól i świeżo mielony pieprz",
+          "notes": "do smaku"
+        }
+      ]
+    },
+    {
+      "groupName": "Warstwy i wykończenie",
+      "items": [
+        {
+          "name": "płaty ciasta wonton lub na pierożki",
+          "amount": 14.0,
+          "unit": "szt.",
+          "notes": "ok. 12-15 sztuk"
+        },
+        {
+          "name": "woda do kokilek",
+          "amount": 4.0,
+          "unit": "łyżki",
+          "notes": "po 2 łyżki na kokilkę"
+        },
+        {
+          "name": "olej chili",
+          "notes": "do podania"
+        },
+        {
+          "name": "posiekany szczypiorek i prażony sezam",
+          "notes": "do dekoracji"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie farszu",
+      "instruction": "W misce umieść mielone mięso wieprzowe, posiekaną dymkę, czosnek, starty imbir, skrobię kukurydzianą, oba sosy sojowe, sos ostrygowy, olej sezamowy, mirin oraz zimną wodę. Dopraw solą i pieprzem. Wymieszaj całość energicznie w jednym kierunku, aż masa stanie się lepka i jednolita.",
+      "tip": "Mieszanie mięsa z dodatkiem odrobiny zimnej wody i skrobi sprawia, że po ugotowaniu farsz pozostanie niezwykle soczysty."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Układanie warstw w kokilkach",
+      "instruction": "Przygotuj 2 żaroodporne kokilki (ramekiny). Na dno każdej nałóż łyżkę farszu, wyrównaj i przykryj płatem wonton. Układaj naprzemiennie kolejne warstwy mięsa i ciasta, delikatnie dociskając (około 3 warstwy mięsa i 3 warstwy ciasta na porcję). Przed nałożeniem ostatniego, wierzchniego płata ciasta, wlej do każdej kokilki po 2 łyżki wody, a następnie szczelnie przykryj ostatnim arkuszem ciasta.",
+      "tip": "Woda wlana do wnętrza naczynia zaparuje ciasto od środka, gwarantując idealną miękkość wontonów."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Gotowanie na parze",
+      "instruction": "Umieść kokilki w szerokim garnku. Wlej do garnka gorącą wodę tak, aby sięgała do połowy wysokości ścianek kokilek. Przykryj garnek pokrywką, doprowadź do wrzenia i gotuj na średnim ogniu przez 20 minut, aż wieprzowina będzie w pełni ugotowana, a ciasto miękkie.",
+      "tip": "Uważaj, by wrząca woda z garnka nie wlewała się z góry do wnętrza kokilek."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Doprawienie i podanie",
+      "instruction": "Ostrożnie wyjmij gorące kokilki z garnka. Wierzch skrop obficie aromatycznym olejem chili, posyp świeżym szczypiorkiem oraz uprażonym ziarnem sezamu. Podawaj od razu, jedząc prosto z naczynia."
+    }
+  ],
+  "chefTips": [
+    "Możesz użyć zarówno okrągłych, jak i kwadratowych płatów ciasta wonton – jeśli są za duże, wystarczy zawinąć ich brzegi do środka naczynia.",
+    "Jeśli nie masz mirin, doskonale sprawdzi się chińskie wino Shaoxing lub odrobina wytrawnego sherry z dodatkiem szczypty cukru.",
+    "Do podania świetnie pasuje także dip z jasnego sosu sojowego i chińskiego czarnego octu Chinkiang."
+  ],
+  "sourceUrl": "https://www.facebook.com/share/r/1EDvZbgPP2/",
+  "sourceDomain": "facebook.com",
+  "originalLanguage": "en",
+  "createdAt": "2026-12-14T08:28:02.443Z",
+  "images": [
+    {
+      "url": "/images/recipes/lazania-z-pierozkow-wonton-na-parze-dumpling-lasagna-main.jpg",
+      "caption": "Gotowa lazania z pierożków wonton polana olejem chili i posypana szczypiorkiem",
+      "isMain": true
+    }
+  ]
+}
