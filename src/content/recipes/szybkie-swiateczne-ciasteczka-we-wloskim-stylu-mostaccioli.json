@@ -1,0 +1,175 @@
+{
+  "id": "szybkie-swiateczne-ciasteczka-we-wloskim-stylu-mostaccioli",
+  "slug": "szybkie-swiateczne-ciasteczka-we-wloskim-stylu-mostaccioli",
+  "title": "Szybkie świąteczne ciasteczka we włoskim stylu (Mostaccioli)",
+  "summary": "Aromatyczne, korzenne włoskie ciasteczka z prażonymi migdałami, miodem i skórką pomarańczową, oblane chrupiącą gorzką czekoladą. Doskonała, ekspresowa alternatywa dla klasycznych pierniczków.",
+  "category": "Desery i wypieki",
+  "tags": [
+    "ciasteczka",
+    "święta",
+    "kuchnia włoska",
+    "czekolada",
+    "wypieki świąteczne"
+  ],
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 10,
+  "totalTimeMinutes": 90,
+  "servings": 20.0,
+  "difficulty": "Łatwy",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Ciasto",
+      "items": [
+        {
+          "name": "mąka pszenna",
+          "amount": 250.0,
+          "unit": "g"
+        },
+        {
+          "name": "drobny cukier do wypieków",
+          "amount": 80.0,
+          "unit": "g"
+        },
+        {
+          "name": "migdały",
+          "amount": 75.0,
+          "unit": "g",
+          "notes": "blanszowane"
+        },
+        {
+          "name": "kakao",
+          "amount": 15.0,
+          "unit": "g",
+          "notes": "ciemne"
+        },
+        {
+          "name": "miód",
+          "amount": 75.0,
+          "unit": "g",
+          "notes": "płynny"
+        },
+        {
+          "name": "oliwa z oliwek",
+          "amount": 80.0,
+          "unit": "ml"
+        },
+        {
+          "name": "ciepła woda",
+          "amount": 4.0,
+          "unit": "łyżki",
+          "notes": "w razie potrzeby 4-5 łyżek"
+        },
+        {
+          "name": "cynamon mielony",
+          "amount": 0.5,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "goździki mielone",
+          "amount": 0.25,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "gałka muszkatołowa mielona",
+          "amount": 0.25,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "skórka starta z pomarańczy",
+          "amount": 0.5,
+          "unit": "szt.",
+          "notes": "świeżo otarta"
+        },
+        {
+          "name": "proszek do pieczenia",
+          "amount": 1.0,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "sól",
+          "amount": 1.0,
+          "unit": "szczypta"
+        }
+      ]
+    },
+    {
+      "groupName": "Polewa i dekoracja",
+      "items": [
+        {
+          "name": "gorzka czekolada",
+          "amount": 150.0,
+          "unit": "g",
+          "notes": "1-2 tabliczki"
+        },
+        {
+          "name": "olej kokosowy",
+          "amount": 1.5,
+          "unit": "łyżki"
+        },
+        {
+          "name": "dodatki do dekoracji (płatki migdałowe, posiekane pistacje, kandyzowana skórka pomarańczowa)",
+          "notes": "opcjonalnie"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Prażenie migdałów",
+      "instruction": "Blanszowane migdały podpraż na suchej patelni na średnim ogniu, aż lekko się zrumienią i zaczną pachnieć. Zdejmij z ognia, ostudź i drobno posiekaj.",
+      "tip": "Uważaj, aby nie przypalić migdałów na patelni, ponieważ zgorzknieją."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Przygotowanie i chłodzenie ciasta",
+      "instruction": "Jeśli miód jest skrystalizowany, delikatnie go podgrzej i przestudź. W misie miksera lub zwykłej misce umieść posiekane migdały, mąkę, cukier, kakao, miód, oliwę, przyprawy korzenne, skórkę pomarańczową, proszek do pieczenia, szczyptę soli oraz ciepłą wodę. Zmiksuj lub zagnieć krótko do uzyskania jednolitego, lekko lepkiego ciasta. Zawiń ciasto w folię spożywczą i wstaw do lodówki na minimum 1 godzinę (lub na całą noc)."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Formowanie ciasteczek",
+      "instruction": "Piekarnik rozgrzej do 180°C. Stolnicę lub blat lekko oprósz cukrem pudrem. Wyłóż schłodzone ciasto i rozwałkuj je na grubość około 8 mm. Za pomocą noża wytnij charakterystyczne romby: najpierw pokrój ciasto w równoległe pasy, a następnie poprowadź cięcia pod skosem.",
+      "tip": "Dzięki podsypaniu cukrem pudrem zamiast mąki ciasteczka nie stracą smaku ani odpowiedniej wilgotności.",
+      "imageUrl": "https://mamwypieki.pl/wp-content/uploads/2025/12/szybkie_swiateczne_ciasteczka_1.jpg"
+    },
+    {
+      "stepNumber": 4,
+      "title": "Pieczenie",
+      "instruction": "Wycięte romby ułóż na blasze wyłożonej papierem do pieczenia z zachowaniem odstępów. Piecz przez 8–10 minut w temperaturze 180°C. Po upieczeniu wyjmij blachę z piekarnika i przełóż ciasteczka na kratkę do całkowitego ostudzenia.",
+      "tip": "Krótszy czas pieczenia (ok. 8 minut) da bardziej miękkie ciastka, a dłuższy (10 minut) bardziej chrupiące."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Dekorowanie",
+      "instruction": "W kąpieli wodnej lub w kuchence mikrofalowej rozpuść gorzką czekoladę z olejem kokosowym, mieszając do uzyskania gładkiej polewy. Wierzch każdego ostudzonego ciasteczka zanurz w polewie, a następnie posyp płatkami migdałowymi, pistacjami lub kandyzowaną skórką pomarańczową. Pozostaw do całkowitego zastygnięcia czekolady.",
+      "imageUrl": "https://mamwypieki.pl/wp-content/uploads/2025/12/szybkie_swiateczne_ciasteczka_2.jpg"
+    }
+  ],
+  "chefTips": [
+    "Ciasto można przygotować nawet 24 godziny wcześniej i przechować w lodówce. Przed wałkowaniem warto odczekać kilka minut, aby lekko zmiękło.",
+    "Ciasteczka przechowywane w szczelnie zamkniętej metalowej puszce lub szklanym słoju zachowują świeżość oraz chrupkość nawet przez tydzień.",
+    "Tradycyjne migdały można z powodzeniem zastąpić posiekanymi orzechami pekan, pistacjami lub orzechami laskowymi."
+  ],
+  "sourceUrl": "https://mamwypieki.pl/szybkie-swiateczne-ciasteczka-w-wloskim-stylu/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgNzcnRjBmFwcF9pZA80MDk5NjI2MjMwODU2MDkAAR8e4IyUIOBIpblouFN0gxSuNYL5esP-4NNkQuDDI3q7oplb5IsdwVHEM0m7mA_aem_vjL8hxKoRGS5To7yeC7elw",
+  "sourceDomain": "mamwypieki.pl",
+  "originalLanguage": "pl",
+  "createdAt": "2026-12-15T17:50:40.967Z",
+  "images": [
+    {
+      "url": "https://mamwypieki.pl/wp-content/uploads/2025/12/szybkie_swiateczne_ciasteczka_3.jpg",
+      "caption": "Świąteczne ciasteczka w polewie czekoladowej",
+      "isMain": true
+    },
+    {
+      "url": "https://mamwypieki.pl/wp-content/uploads/2025/12/szybkie_swiateczne_ciasteczka_1.jpg",
+      "caption": "Wykrawanie ciasteczek w kształcie rombów",
+      "isMain": false
+    },
+    {
+      "url": "https://mamwypieki.pl/wp-content/uploads/2025/12/szybkie_swiateczne_ciasteczka_2.jpg",
+      "caption": "Upieczone ciasteczka mostaccioli z czekoladą i bakaliami",
+      "isMain": false
+    }
+  ]
+}
