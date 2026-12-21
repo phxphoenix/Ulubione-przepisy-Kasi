@@ -1,0 +1,154 @@
+{
+  "id": "paszteciki-z-kapusta-i-pieczarkami",
+  "slug": "paszteciki-z-kapusta-i-pieczarkami",
+  "title": "Paszteciki z kapustą i pieczarkami",
+  "summary": "Delikatne, maślane ciasto drożdżowe wypełnione aromatycznym farszem z kiszonej kapusty i pieczarek. Idealna przekąska i tradycyjny dodatek do czerwonego barszczu.",
+  "category": "Sałatki i przekąski",
+  "tags": [
+    "paszteciki",
+    "kapusta i pieczarki",
+    "ciasto drożdżowe",
+    "przekąski",
+    "dania wigilijne"
+  ],
+  "prepTimeMinutes": 120,
+  "cookTimeMinutes": 25,
+  "totalTimeMinutes": 145,
+  "servings": 30.0,
+  "difficulty": "Średni",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Ciasto drożdżowe",
+      "items": [
+        {
+          "name": "mąka pszenna",
+          "amount": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "drożdże instant",
+          "amount": 8.0,
+          "unit": "g",
+          "notes": "lub 25 g świeżych drożdży"
+        },
+        {
+          "name": "sól",
+          "amount": 0.75,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "cukier",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "mleko",
+          "amount": 250.0,
+          "unit": "ml",
+          "notes": "ciepłe, letnie"
+        },
+        {
+          "name": "żółtka jaj",
+          "amount": 3.0,
+          "unit": "szt."
+        },
+        {
+          "name": "masło",
+          "amount": 100.0,
+          "unit": "g",
+          "notes": "miękkie"
+        }
+      ]
+    },
+    {
+      "groupName": "Farsz",
+      "items": [
+        {
+          "name": "farsz z kiszonej kapusty z pieczarkami",
+          "amount": 450.0,
+          "unit": "g",
+          "notes": "uduszona, doprawiona kapusta z pieczarkami, ostudzona"
+        }
+      ]
+    },
+    {
+      "groupName": "Do dekoracji",
+      "items": [
+        {
+          "name": "jajko",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "roztrzepane, do posmarowania wierzchu"
+        },
+        {
+          "name": "kminek lub sezam",
+          "notes": "do posypania"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Wymieszanie składników ciasta",
+      "instruction": "Mąkę wsyp do dużej miski, wymieszaj z drożdżami instant, solą oraz cukrem. Stopniowo dolewaj ciepłe mleko, delikatnie mieszając całość łyżką. Następnie dodawaj po jednym żółtku, nieustannie mieszając.",
+      "tip": "W przypadku użycia świeżych drożdży, najpierw przygotuj z nich rozczyn w letnim mleku z dodatkiem cukru i odrobiny mąki."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Wyrabianie i dodanie masła",
+      "instruction": "Wyrabiaj ciasto mikserem z hakami do ciasta drożdżowego na wolnych obrotach przez 3–4 minuty (ciasto jest dość rzadkie i luźne). Stopniowo dodawaj miękkie masło w kawałkach, cały czas miksując. Wyrabiaj przez 10–15 minut, aż ciasto stanie się gładkie, elastyczne i dobrze napowietrzone.",
+      "tip": "Nie podsypuj ciasta mąką w trakcie wyrabiania – ma być luźne i maślane."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Wyrastanie ciasta",
+      "instruction": "Uformuj z ciasta kulę, pozostaw w misce, przykryj czystą ściereczką i odstaw w ciepłe, nieprzewiewne miejsce na około 1 godzinę do podwojenia objętości.",
+      "tip": "Ciasto po wyrobieniu można również wstawić pod przykryciem do lodówki na noc (do 24 godzin) – nazajutrz wystarczy ogrzać je przez godzinę w temperaturze pokojowej."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Formowanie rulonów z farszem",
+      "instruction": "Wyrośnięte ciasto wyłóż na podsypaną mąką stolnicę i krótko powygniataj. Rozwałkuj na duży prostokąt o wymiarach około 35 x 45 cm. Przekrój wzdłuż na 4 równe pasy (o szerokości ok. 11 cm). Wzdłuż brzegu każdego pasa ułóż porcję ostudzonego farszu z kapusty i pieczarek, a następnie zwiń w ciasny rulonik. Na końcu dokładnie zlep brzegi ciasta palcami."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Układanie na blasze i drugie wyrastanie",
+      "instruction": "Dużą blachę do pieczenia wyłóż papierem. Przełóż ruloniki na blachę łączeniem do dołu, zachowując odstępy. Nożem natnij delikatnie ciasto w poprzek co 4–5 cm, wyznaczając pojedyncze paszteciki (nie rozsuwając ich). Posmaruj wierzch roztrzepanym jajkiem i posyp kminkiem lub sezamem. Odstaw do napuszenia na około 30 minut. W międzyczasie nagrzej piekarnik do 180°C."
+    },
+    {
+      "stepNumber": 6,
+      "title": "Pieczenie i krojenie",
+      "instruction": "Wstaw blachę do piekarnika i piecz przez około 25 minut, aż paszteciki ładnie się zezłocą. Wyjmij z piekarnika i odstaw do lekkiego ostygnięcia. Pokrój w wyznaczonych miejscach na pojedyncze sztuki dopiero po przestudzeniu.",
+      "tip": "Paszteciki idealnie nadają się do zamrożenia po upieczeniu. Przed podaniem można je odgrzać na suchej patelni pod przykryciem lub w piekarniku.",
+      "imageUrl": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-kapusta-pieczarki-01.jpg"
+    }
+  ],
+  "chefTips": [
+    "Farsz z kapusty i pieczarek warto przygotować dzień wcześniej – powinien być dobrze odparowany i całkowicie ostudzony, by ciasto nie rozmiękło.",
+    "Do wyrabiania ciasta drożdżowego używaj miksera planetarnego z hakiem, ponieważ ciasto ze względu na dużą zawartość masła i mleka jest rzadsze niż tradycyjne.",
+    "Paszteciki najlepiej kroić po lekkim przestudzeniu, używając ostrego noża z ząbkami, co zapobiegnie ich zgniataniu."
+  ],
+  "sourceUrl": "https://www.kwestiasmaku.com/przepis/paszteciki-z-kapusta-i-pieczarkami",
+  "sourceDomain": "kwestiasmaku.com",
+  "originalLanguage": "pl",
+  "createdAt": "2026-12-21T21:02:10.569Z",
+  "images": [
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-kapusta-pieczarki-00.jpg",
+      "caption": "Paszteciki drożdżowe z kapustą i pieczarkami",
+      "isMain": true
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-kapusta-pieczarki-01.jpg",
+      "caption": "Upieczone, złociste paszteciki posypane kminkiem",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-kapusta-pieczarki.jpg",
+      "caption": "Paszteciki z kapustą podane do barszczu",
+      "isMain": false
+    }
+  ]
+}
