@@ -1,0 +1,157 @@
+{
+  "id": "paszteciki-z-kapusta-i-grzybami",
+  "slug": "paszteciki-z-kapusta-i-grzybami",
+  "title": "Paszteciki z kapustą i grzybami",
+  "summary": "Niezwykle delikatne i miękkie drożdżowe paszteciki z ciasta brioche, obficie wypełnione aromatycznym farszem z kapusty i grzybów. Doskonały dodatek do tradycyjnego czystego barszczu czerwonego.",
+  "category": "Sałatki i przekąski",
+  "tags": [
+    "paszteciki",
+    "wigilia",
+    "drożdżowe",
+    "kapusta i grzyby",
+    "przekąska"
+  ],
+  "prepTimeMinutes": 100,
+  "cookTimeMinutes": 25,
+  "totalTimeMinutes": 125,
+  "servings": 40.0,
+  "difficulty": "Średni",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Ciasto drożdżowe",
+      "items": [
+        {
+          "name": "mąka pszenna",
+          "amount": 350.0,
+          "unit": "g"
+        },
+        {
+          "name": "drożdże suszone instant",
+          "amount": 7.0,
+          "unit": "g",
+          "notes": "lub 35 g świeżych drożdży"
+        },
+        {
+          "name": "sól",
+          "amount": 0.75,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "cukier",
+          "amount": 1.0,
+          "unit": "łyżka"
+        },
+        {
+          "name": "mleko",
+          "amount": 250.0,
+          "unit": "ml",
+          "notes": "ciepłe, nie gorące"
+        },
+        {
+          "name": "żółtka jaj",
+          "amount": 3.0,
+          "unit": "szt."
+        },
+        {
+          "name": "masło",
+          "amount": 100.0,
+          "unit": "g",
+          "notes": "miękkie, pokrojone na kawałki"
+        }
+      ]
+    },
+    {
+      "groupName": "Nadzienie",
+      "items": [
+        {
+          "name": "farsz z kapusty i grzybów",
+          "amount": 500.0,
+          "unit": "g",
+          "notes": "ugotowana kapusta kiszona z grzybami leśnymi lub pieczarkami"
+        }
+      ]
+    },
+    {
+      "groupName": "Wierzch i dekoracja",
+      "items": [
+        {
+          "name": "żółtko jaja",
+          "amount": 1.0,
+          "unit": "szt."
+        },
+        {
+          "name": "mleko",
+          "amount": 1.0,
+          "unit": "łyżka",
+          "notes": "do roztrzepania z żółtkiem"
+        },
+        {
+          "name": "czarnuszka, kminek lub sezam",
+          "notes": "do posypania wierzchu"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie ciasta drożdżowego",
+      "instruction": "Do dużej miski wsyp mąkę, dodaj suszone drożdże, sól oraz cukier i wymieszaj. Stopniowo wlewaj ciepłe mleko, powoli mieszając ciasto łyżką lub mikserem z hakiem do ciasta drożdżowego. Dodaj żółtka i miksuj dalej, a następnie partiami dodawaj miękkie masło. Wyrabiaj ciasto przez około 3 minuty do połączenia składników.",
+      "tip": "W przypadku użycia świeżych drożdży przygotuj najpierw rozczyn: rozetrzyj pokruszone drożdże z cukrem, 1/3 ciepłego mleka i 2 łyżkami mąki, po czym odstaw na 10 minut do wyrośnięcia."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Wyrabianie i wyrastanie",
+      "instruction": "Odstaw ciasto na 3 minuty, aby gluten odpoczął. Następnie wyrabiaj ręcznie lub mikserem przez 10–15 minut, aż masa będzie idealnie gładka, lśniąca i elastyczna. Przykryj miskę ściereczką i odstaw w ciepłe miejsce na około 60 minut do podwojenia objętości.",
+      "tip": "Ciasto jest dość luźne, ale nie należy dosypywać mąki – dzięki temu paszteciki pozostaną wyjątkowo puszyste po upieczeniu."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Formowanie rolad z farszem",
+      "instruction": "Wyrośnięte ciasto przełóż na stolnicę lekko podsypaną mąką, krótko zagnieć i uformuj kulę. Rozwałkuj na duży prostokąt o wymiarach około 35 x 45 cm. Przekrój wzdłuż na 4 równe pasy o szerokości ok. 11 cm. Wzdłuż środka każdego pasa ułóż porcję farszu, a następnie zawiń ciasto i dokładnie sklej brzegi. Odwróć roladki łączeniem do dołu.",
+      "tip": "Upewnij się, że farsz jest dokładnie odciśnięty z nadmiaru płynu, aby ciasto nie rozmokło od spodu.",
+      "imageUrl": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-z-kapusta-grzybami-04.jpg"
+    },
+    {
+      "stepNumber": 4,
+      "title": "Krojenie i drugie wyrastanie",
+      "instruction": "Przełóż uformowane roladki na dużą blachę wyłożoną papierem do pieczenia, zachowując odstępy. Tępą stroną noża zrób na wierzchu dekoracyjne ukośne nacięcia w kratkę, po czym ostrym nożem pokrój roladki na 4–5 cm kawałki. Pozostaw na blasze do wyrośnięcia na około 30 minut."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Pieczenie",
+      "instruction": "Piekarnik rozgrzej do 180°C. Wyrośnięte paszteciki posmaruj za pomocą pędzelka żółtkiem roztrzepanym z łyżką mleka i posyp wybranymi ziarnami (np. czarnuszką lub kminkiem). Wstaw do piekarnika i piecz przez około 25 minut, aż ładnie się zrumienią."
+    }
+  ],
+  "chefTips": [
+    "Wyrastanie w lodówce: Po wyrobieniu możesz wstawić przykryte ciasto na całą noc do lodówki (do 24 godzin). Przed formowaniem należy ogrzać je w temperaturze pokojowej przez około 1 godzinę.",
+    "Mrożenie i odgrzewanie: Upieczone paszteciki świetnie znoszą mrożenie. Najlepiej odgrzewać je na małym ogniu na suchej patelni pod przykryciem – po 10 minutach znów będą miękkie i chrupiące jak świeżo upieczone."
+  ],
+  "sourceUrl": "https://www.kwestiasmaku.com/kuchnia_polska/wigilia/paszteciki_z_kapusta_grzybami/przepis.html",
+  "sourceDomain": "kwestiasmaku.com",
+  "originalLanguage": "pl",
+  "createdAt": "2026-12-21T21:08:01.643Z",
+  "images": [
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-z-kapusta-grzybami.jpg",
+      "caption": "Złociste, drożdżowe paszteciki z kapustą i grzybami",
+      "isMain": true
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-z-kapusta-grzybami-04.jpg",
+      "caption": "Formowanie i nacinanie rolad drożdżowych z farszem",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-z-kapusta-grzybami-01.jpg",
+      "caption": "Upieczone paszteciki posypane ziarnami",
+      "isMain": false
+    },
+    {
+      "url": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/paszteciki-z-kapusta-grzybami-02.jpg",
+      "caption": "Paszteciki serwowane z czerwonym barszczem",
+      "isMain": false
+    }
+  ]
+}
