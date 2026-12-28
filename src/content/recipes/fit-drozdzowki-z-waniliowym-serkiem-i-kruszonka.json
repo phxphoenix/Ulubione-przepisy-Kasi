@@ -1,0 +1,164 @@
+{
+  "id": "fit-drozdzowki-z-waniliowym-serkiem-i-kruszonka",
+  "slug": "fit-drozdzowki-z-waniliowym-serkiem-i-kruszonka",
+  "title": "Fit drożdżówki z waniliowym serkiem i kruszonką",
+  "summary": "Puszyste, lekkie drożdżówki bez dodatku białego cukru, wypełnione aksamitnym twarożkiem waniliowym, malinami i chrupiącą kruszonką. Każda sztuka to zaledwie około 205 kcal.",
+  "category": "Desery i wypieki",
+  "tags": [
+    "fit drożdżówki",
+    "deser bez cukru",
+    "wypieki drożdżowe",
+    "drożdżówki z serem",
+    "dietetyczne słodkości"
+  ],
+  "prepTimeMinutes": 75,
+  "cookTimeMinutes": 25,
+  "totalTimeMinutes": 100,
+  "servings": 10.0,
+  "difficulty": "Średni",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Ciasto drożdżowe",
+      "items": [
+        {
+          "name": "mąka pszenna",
+          "amount": 400.0,
+          "unit": "g"
+        },
+        {
+          "name": "mleko 1,5%",
+          "amount": 300.0,
+          "unit": "ml",
+          "notes": "ciepłe, nie gorące"
+        },
+        {
+          "name": "drożdże instant",
+          "amount": 7.0,
+          "unit": "g",
+          "notes": "1 saszetka"
+        },
+        {
+          "name": "erytrytol",
+          "amount": 40.0,
+          "unit": "g"
+        },
+        {
+          "name": "jajko",
+          "amount": 1.0,
+          "unit": "szt.",
+          "notes": "białko do ciasta, żółtko do posmarowania bułeczek"
+        },
+        {
+          "name": "masło",
+          "amount": 15.0,
+          "unit": "g",
+          "notes": "rozpuszczone lub bardzo miękkie"
+        },
+        {
+          "name": "sól",
+          "amount": 0.5,
+          "unit": "łyżeczki"
+        }
+      ]
+    },
+    {
+      "groupName": "Nadzienie serowo-owocowe",
+      "items": [
+        {
+          "name": "twaróg chudy",
+          "amount": 200.0,
+          "unit": "g"
+        },
+        {
+          "name": "skyr naturalny",
+          "amount": 50.0,
+          "unit": "g"
+        },
+        {
+          "name": "erytrytol",
+          "amount": 30.0,
+          "unit": "g",
+          "notes": "w pudrze lub drobny"
+        },
+        {
+          "name": "aromat waniliowy",
+          "notes": "kilka kropel do smaku"
+        },
+        {
+          "name": "maliny",
+          "amount": 100.0,
+          "unit": "g",
+          "notes": "świeże lub mrożone (mogą być inne owoce jagodowe)"
+        }
+      ]
+    },
+    {
+      "groupName": "Fit kruszonka",
+      "items": [
+        {
+          "name": "mąka pszenna",
+          "amount": 30.0,
+          "unit": "g"
+        },
+        {
+          "name": "masło",
+          "amount": 15.0,
+          "unit": "g",
+          "notes": "zimne"
+        },
+        {
+          "name": "erytrytol",
+          "amount": 15.0,
+          "unit": "g"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie i wyrastanie ciasta",
+      "instruction": "W dużej misce połącz mąkę pszenną, drożdże instant, erytrytol oraz sól. Dodaj ciepłe mleko, roztopione masło oraz białko jaja (żółtko zachowaj do posmarowania). Zagnieć gładkie, elastyczne i miękkie ciasto. Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia na 30–60 minut, aż podwoi objętość.",
+      "tip": "Mleko powinno być przyjemnie ciepłe (ok. 35–38°C), zbyt gorące zniszczy drożdże."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Formowanie bułeczek",
+      "instruction": "Wyrośnięte ciasto krótko zagnieć, podziel na 10 równych części i uformuj z nich gładkie kulki. Ułóż je w odstępach na blasze wyłożonej papierem do pieczenia, przykryj ściereczką i pozostaw do ponownego wyrośnięcia na około 10 minut."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Przygotowanie nadzienia i kruszonki",
+      "instruction": "W osobnym naczyniu zblenduj chudy twaróg ze skyrem, erytrytolem oraz aromatem waniliowym na gładką masę. W małej miseczce rozetrzyj palcami mąkę, zimne masło i erytrytol, tworząc sypką kruszonkę.",
+      "tip": "Dla uzyskania wyjątkowo aksamitnej konsystencji twarogu warto użyć blendera ręcznego."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Nadziewanie i dekorowanie",
+      "instruction": "Dno szklanki oprósz delikatnie mąką i dociśnij na środku każdej wyrośniętej bułeczki, tworząc wyraźne wgłębienie. Brzegi ciasta posmaruj odłożonym żółtkiem roztrzepanym z odrobiną wody lub mleka. Do każdego wgłębienia nałóż porcję masy serowej, ułóż owoce i posyp wierzch przygotowaną kruszonką.",
+      "tip": "Mocne dociśnięcie dna szklanki zapobiegnie wypchnięciu nadzienia podczas pieczenia."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Pieczenie",
+      "instruction": "Wstaw blachę do piekarnika nagrzanego do 180°C (grzanie góra-dół) i piecz drożdżówki przez około 25 minut, aż brzegi ładnie się zarumienią, a kruszonka będzie chrupiąca. Po upieczeniu ostudź na kratce."
+    }
+  ],
+  "chefTips": [
+    "Użyj erytrytolu zmielonego na puder do nadzienia serowego – dzięki temu masa będzie idealnie gładka bez wyczuwalnych kryształków.",
+    "Jeśli używasz mrożonych malin, nie rozmrażaj ich przed nałożeniem na ciasto, aby nie puściły za dużo soku w trakcie formowania.",
+    "Każda drożdżówka dostarcza około 205 kcal, 9 g białka, 4 g tłuszczu oraz 33 g węglowodanów przyswajalnych."
+  ],
+  "sourceUrl": "https://www.facebook.com/share/r/1DetkBThNH/",
+  "sourceDomain": "facebook.com",
+  "originalLanguage": "pl",
+  "createdAt": "2026-12-28T20:18:48.908Z",
+  "images": [
+    {
+      "url": "/images/recipes/fit-drozdzowki-z-waniliowym-serkiem-i-kruszonka-main.jpg",
+      "caption": "Fit drożdżówki z waniliowym serem, owocami i kruszonką",
+      "isMain": true
+    }
+  ]
+}
