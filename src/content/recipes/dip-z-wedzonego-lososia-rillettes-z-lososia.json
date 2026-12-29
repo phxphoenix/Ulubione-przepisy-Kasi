@@ -1,0 +1,190 @@
+{
+  "id": "dip-z-wedzonego-lososia-rillettes-z-lososia",
+  "slug": "dip-z-wedzonego-lososia-rillettes-z-lososia",
+  "title": "Dip z wędzonego łososia (rillettes z łososia)",
+  "summary": "Kremowy, wyrazisty dip z pieczonego świeżego i wędzonego łososia z korniszonami, kaparami, chrzanem, cytryną oraz świeżymi ziołami – idealny na przystawkę z chrupiącą bagietką lub krakersami.",
+  "category": "Sałatki i przekąski",
+  "tags": [
+    "dip",
+    "łosoś",
+    "rillettes",
+    "pasta rybna",
+    "przekąska",
+    "impreza"
+  ],
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 8,
+  "totalTimeMinutes": 25,
+  "servings": 6,
+  "difficulty": "Łatwy",
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "groupName": "Łosoś",
+      "items": [
+        {
+          "name": "Świeży filet z łososia",
+          "amount": 300,
+          "unit": "g",
+          "notes": "ze skórą, bez ości"
+        },
+        {
+          "name": "Oliwa z oliwek extra virgin",
+          "amount": 1,
+          "unit": "łyżeczka",
+          "notes": "do natarcia lub spryskania filetu"
+        },
+        {
+          "name": "Sól i świeżo mielony czarny pieprz",
+          "notes": "do smaku"
+        },
+        {
+          "name": "Łosoś wędzony na zimno",
+          "amount": 100,
+          "unit": "g",
+          "notes": "drobno posiekany"
+        }
+      ]
+    },
+    {
+      "groupName": "Kremowa baza i zioła",
+      "items": [
+        {
+          "name": "Majonez (gęsty, z całych jaj)",
+          "amount": 3,
+          "unit": "łyżki"
+        },
+        {
+          "name": "Kwaśna śmietana",
+          "amount": 2,
+          "unit": "łyżki"
+        },
+        {
+          "name": "Korniszony",
+          "amount": 4,
+          "unit": "szt.",
+          "notes": "drobno posiekane"
+        },
+        {
+          "name": "Drobne kapary",
+          "amount": 1,
+          "unit": "łyżka",
+          "notes": "odsączone i grubo posiekane"
+        },
+        {
+          "name": "Szalotka francuska",
+          "amount": 1,
+          "unit": "szt.",
+          "notes": "drobno pokrojona w kostkę (lub 1/4 małej czerwonej cebuli)"
+        },
+        {
+          "name": "Chrzan śmietankowy (krem chrzanowy)",
+          "amount": 2,
+          "unit": "łyżeczki"
+        },
+        {
+          "name": "Musztarda Dijon",
+          "amount": 1,
+          "unit": "łyżeczka"
+        },
+        {
+          "name": "Skórka z cytryny",
+          "amount": 1,
+          "unit": "łyżeczka",
+          "notes": "drobno starta"
+        },
+        {
+          "name": "Świeżo wyciśnięty sok z cytryny",
+          "amount": 1,
+          "unit": "łyżka"
+        },
+        {
+          "name": "Świeży szczypiorek",
+          "amount": 1,
+          "unit": "łyżka",
+          "notes": "drobno posiekany"
+        },
+        {
+          "name": "Świeży koperek",
+          "amount": 1,
+          "unit": "łyżka",
+          "notes": "drobno posiekany"
+        }
+      ]
+    },
+    {
+      "groupName": "Do podania",
+      "items": [
+        {
+          "name": "Oliwa z oliwek extra virgin",
+          "notes": "do delikatnego skropienia wierzchu"
+        },
+        {
+          "name": "Drobne kapary",
+          "notes": "do posypania"
+        },
+        {
+          "name": "Świeży koperek",
+          "notes": "do dekoracji"
+        },
+        {
+          "name": "Świeżo mielony czarny pieprz",
+          "notes": "do posypania"
+        },
+        {
+          "name": "Cząstki cytryny",
+          "notes": "do podania obok"
+        },
+        {
+          "name": "Opieczona bagietka, domowa focaccia lub krakersy",
+          "notes": "opcjonalnie także cienko pokrojony świeży ogórek"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie świeżego łososia",
+      "instruction": "Rozgrzej frytkownicę beztłuszczową (air fryer) do 180°C. Natrzyj lub spryskaj świeży filet z łososia oliwą z oliwek i dopraw solą oraz pieprzem. Ułóż rybę w koszyku skórą do dołu i piecz przez 6–8 minut, aż mięso będzie delikatnie ścięte i łatwo podzieli się na płatki. Przełóż łososia na talerz, lekko przestudź, a następnie usuń i wyrzuć skórę.",
+      "tip": "Jeśli nie używasz air fryera, upiecz łososia w piekarniku rozgrzanym do 180°C (ok. 10–12 minut) lub krótko usmaż na patelni."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Wymieszanie bazy dipu",
+      "instruction": "Gdy pieczony łosoś stygnie, w średniej misce połącz drobno posiekanego łososia wędzonego, majonez, kwaśną śmietanę, posiekane korniszony, kapary, szalotkę, chrzan śmietankowy, musztardę Dijon, startą skórkę i sok z cytryny oraz posiekany szczypiorek i koperek. Dokładnie wymieszaj."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Połączenie z pieczonym łososiem",
+      "instruction": "Dodaj przestudzony filet z łososia bezpośrednio do miski z bazą. Za pomocą widelca delikatnie rozdziel rybę na mniejsze płatki i wymieszaj z pozostałymi składnikami, zachowując wyraźną, lekko grudkowatą strukturę. Spróbuj i w razie potrzeby dopraw solą oraz pieprzem.",
+      "tip": "Nie używaj blendera ani malaksera – rillettes powinno mieć apetyczną strukturę z wyczuwalnymi kawałkami ryby, a nie konsystencję gładkiego musu."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Schłodzenie i przegryzienie smaków",
+      "instruction": "Przełóż gotowy dip do miseczki do serwowania, przykryj i wstaw do lodówki na minimum 2 godziny (a najlepiej na całą noc), aby smaki dobrze się połączyły i pasta lekko zgęstniała."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Wykończenie i podanie",
+      "instruction": "Tuż przed podaniem skrop wierzch dipu odrobiną oliwy z oliwek extra virgin, posyp dodatkowymi kaparami, listkami świeżego koperku i świeżo mielonym czarnym pieprzem. Podawaj z opieczonymi kromkami bagietki, focaccią, krakersami, plastrami świeżego ogórka i cząstkami cytryny."
+    }
+  ],
+  "chefTips": [
+    "Dip smakuje jeszcze lepiej przygotowany dzień wcześniej – w lodówce można go przechowywać w szczelnym pojemniku do 3 dni.",
+    "Połączenie pieczonego świeżego łososia z wędzonym na zimno daje bogatszy, bardziej zbalansowany smak niż sam łosoś wędzony.",
+    "Zamiast szalotki sprawdzi się drobno posiekana czerwona cebula, a dla lżejszej wersji część majonezu można zastąpić gęstym jogurtem greckim."
+  ],
+  "sourceUrl": "https://simplehomeedit.com/recipe/smoked-salmon-dip-salmon-rillettes/",
+  "sourceDomain": "simplehomeedit.com",
+  "originalLanguage": "en",
+  "createdAt": "2026-12-29T17:04:00.000Z",
+  "images": [
+    {
+      "url": "/images/recipes/dip-z-wedzonego-lososia-rillettes-z-lososia-main.jpg",
+      "caption": "Dip z wędzonego łososia (rillettes) z kaparami, świeżym koperkiem i opieczoną bagietką",
+      "isMain": true
+    }
+  ]
+}
