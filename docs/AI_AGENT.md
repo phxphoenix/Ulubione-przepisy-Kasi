@@ -19,6 +19,7 @@ python scripts/generate_recipe.py --url "<ADRES_URL>"
    - Wykrywa strony blokad antybotowych (Cloudflare *„Just a moment...”*, 403, *„verify you are human”*) poprzez `_is_challenge_or_error_text`.
 2. **Krok B-HTML i B — `r.jina.ai`:**
    - Jeśli Krok A zawiódł, zwrócił blokadę albo nie dostarczył danych JSON-LD i wystarczającej ilości tekstu (< 250 znaków), skrypt pobiera wyrenderowany HTML przez `r.jina.ai` (`X-Return-Format: html`), a następnie czysty Markdown przez `https://r.jina.ai/<url>` (z krótkim mechanizmem ponowień dla błędów 429/5xx).
+   - Opcjonalnie obsługuje zmienną środowiskową `JINA_API_KEY` (wysyłaną jako `Authorization: Bearer <JINA_API_KEY>`), aby uniknąć błędów `401 Unauthorized` na współdzielonych adresach IP GitHub Actions.
 3. **Parsowanie strukturalne (`parse_html_document`):**
    - Wydobywa obiekty `Schema.org Recipe` i `VideoObject` z bloków `application/ld+json`, rozwiązując referencje `@id` wewnątrz `@graph`.
    - Wyciąga tekst główny z kontenerów artykułu (`article`, `main`, `.wprm-recipe-container`, `.tasty-recipes` itp.), usuwając elementy nawigacji, stopki, komentarze i banery reklamowe.

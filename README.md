@@ -73,6 +73,7 @@ W ustawieniach repozytorium GitHub (**Settings → Secrets and variables → Act
 - `GEMINI_API_KEY` — klucz Google Gemini Developer API (Poziom 1)
 - `OPENROUTER_API_KEY` — klucz OpenRouter (Poziom 2, modele `:free`)
 - `GROQ_API_KEY` — klucz Groq Cloud (Poziom 3)
+- `JINA_API_KEY` *(opcjonalny)* — darmowy klucz Jina Reader (`Authorization: Bearer`), odblokowujący fallback `r.jina.ai` przy błędach `401 Unauthorized` na współdzielonych IP GitHub Actions
 
 ### 2. Token dostępu w przeglądarce (Fine-Grained PAT)
 

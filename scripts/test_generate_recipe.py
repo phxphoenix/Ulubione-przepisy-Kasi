@@ -573,5 +573,53 @@ class TestSlugSanitizationAndAiCascade(unittest.TestCase):
             self.assertIn("recipe_path=src/content/recipes/pierogi-ruskie.json", gh_text)
 
 
+class TestJinaAuthHeaders(unittest.TestCase):
+    def test_build_jina_headers_adds_bearer_token_only_when_key_present(self) -> None:
+        with mock.patch.dict("os.environ", {}, clear=False) as env:
+            env.pop("JINA_API_KEY", None)
+            no_key = gr._build_jina_headers(gr.JINA_HEADERS)
+            self.assertNotIn("Authorization", no_key)
+            self.assertEqual(no_key["User-Agent"], gr.JINA_USER_AGENT)
+
+        with mock.patch.dict("os.environ", {"JINA_API_KEY": "  jina_test_secret  "}):
+            with_key = gr._build_jina_headers(gr.JINA_HTML_HEADERS)
+            self.assertEqual(with_key["Authorization"], "Bearer jina_test_secret")
+            self.assertEqual(with_key["X-Return-Format"], "html")
+            self.assertNotIn("Authorization", gr.JINA_HTML_HEADERS)
+
+    def test_request_jina_sends_authorization_header_and_handles_401_gracefully(self) -> None:
+        ok_resp = mock.MagicMock()
+        ok_resp.status_code = 200
+        ok_resp.raise_for_status.return_value = None
+
+        with (
+            mock.patch.dict("os.environ", {"JINA_API_KEY": "jina_token_123"}),
+            mock.patch.object(gr.requests, "get", return_value=ok_resp) as get_mock,
+        ):
+            res = gr._request_jina(
+                "https://example.com/recipe",
+                gr.JINA_HEADERS,
+                10,
+                "Krok B (r.jina.ai)",
+            )
+            self.assertIs(res, ok_resp)
+            sent_headers = get_mock.call_args.kwargs["headers"]
+            self.assertEqual(sent_headers.get("Authorization"), "Bearer jina_token_123")
+
+        unauth_resp = mock.MagicMock()
+        unauth_resp.status_code = 401
+        with (
+            mock.patch.dict("os.environ", {"JINA_API_KEY": ""}),
+            mock.patch.object(gr.requests, "get", return_value=unauth_resp),
+        ):
+            res = gr._request_jina(
+                "https://example.com/recipe",
+                gr.JINA_HEADERS,
+                10,
+                "Krok B (r.jina.ai)",
+            )
+            self.assertIsNone(res)
+
+
 if __name__ == "__main__":
     unittest.main()

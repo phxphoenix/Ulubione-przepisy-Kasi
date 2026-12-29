@@ -1533,18 +1533,36 @@ def extract_from_html(url: str) -> Optional[dict[str, Any]]:
     return parsed
 
 
+def _build_jina_headers(
+    base_headers: dict[str, str],
+    api_key: Optional[str] = None,
+) -> dict[str, str]:
+    """Return Jina Reader request headers with optional Bearer authentication."""
+    headers = dict(base_headers)
+    resolved_key = (
+        api_key.strip()
+        if api_key is not None
+        else os.environ.get("JINA_API_KEY", "").strip()
+    )
+    if resolved_key:
+        headers["Authorization"] = f"Bearer {resolved_key}"
+    return headers
+
+
 def _request_jina(
     url: str, headers: dict[str, str], timeout: int, label: str
 ) -> Optional[requests.Response]:
     """Fetch a URL via r.jina.ai with short retries for transient rate-limit/5xx errors."""
     jina_url = f"https://r.jina.ai/{url}"
+    effective_headers = _build_jina_headers(headers)
+    has_auth = "Authorization" in effective_headers
     total_attempts = 1 + len(JINA_RETRY_DELAYS_SECONDS)
 
     for attempt in range(total_attempts):
         try:
             response = requests.get(
                 jina_url,
-                headers=headers,
+                headers=effective_headers,
                 timeout=timeout,
             )
             if (
@@ -1558,6 +1576,12 @@ def _request_jina(
                 )
                 time.sleep(wait_s)
                 continue
+            if response.status_code == 401 and not has_auth:
+                log_warn(
+                    f"{label} zwrócił HTTP 401 Unauthorized (brak JINA_API_KEY) — "
+                    "ustaw opcjonalny sekret JINA_API_KEY, aby odblokować fallback r.jina.ai."
+                )
+                return None
             response.raise_for_status()
             return response
         except (requests.Timeout, requests.ConnectionError) as exc:
