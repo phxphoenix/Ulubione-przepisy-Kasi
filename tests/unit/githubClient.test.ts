@@ -9,10 +9,13 @@ import {
   GITHUB_CONFIG,
   GitHubApiError,
   getGitHubToken,
+  getRecipeEngineMode,
   hasGitHubToken,
   normalizeRecipePayload,
+  RECIPE_ENGINE_MODE_STORAGE_KEY,
   removeGitHubToken,
   setGitHubToken,
+  setRecipeEngineMode,
   testGitHubConnection,
   TOKEN_CHANGED_EVENT,
   validateRecipeUrl,
@@ -77,6 +80,51 @@ describe('githubClient', () => {
         valid: true,
         normalizedUrl: 'https://www.kwestiasmaku.com/przepis/churros',
       });
+    });
+
+    it('strips tracking query parameters while preserving meaningful ones', () => {
+      const cleaned = validateRecipeUrl(
+        'https://www.kwestiasmaku.com/przepis/zurek?fbclid=abc123&utm_source=ig&utm_medium=social&igsh=xyz&gclid=999&keep=1'
+      );
+      expect(cleaned).toEqual({
+        valid: true,
+        normalizedUrl: 'https://www.kwestiasmaku.com/przepis/zurek?keep=1',
+      });
+    });
+
+    it('recovers accidentally concatenated identical duplicate URLs and rejects distinct multi-URLs', () => {
+      const duplicated = validateRecipeUrl(
+        'https://example.com/przepis?utm_source=fbhttps://example.com/przepis?fbclid=123'
+      );
+      expect(duplicated).toEqual({
+        valid: true,
+        normalizedUrl: 'https://example.com/przepis',
+      });
+
+      const distinct = validateRecipeUrl(
+        'https://example.com/przepis-1https://example.com/przepis-2'
+      );
+      expect(distinct).toMatchObject({ valid: false });
+    });
+  });
+
+  describe('recipe engine mode storage helpers', () => {
+    it('defaults to api and persists github_actions or api in localStorage', () => {
+      expect(RECIPE_ENGINE_MODE_STORAGE_KEY).toBe('kasia_recipe_engine_mode');
+      expect(getRecipeEngineMode()).toBe('api');
+
+      setRecipeEngineMode('github_actions');
+      expect(window.localStorage.getItem(RECIPE_ENGINE_MODE_STORAGE_KEY)).toBe(
+        'github_actions'
+      );
+      expect(getRecipeEngineMode()).toBe('github_actions');
+
+      setRecipeEngineMode('api');
+      expect(window.localStorage.getItem(RECIPE_ENGINE_MODE_STORAGE_KEY)).toBe('api');
+      expect(getRecipeEngineMode()).toBe('api');
+
+      window.localStorage.setItem(RECIPE_ENGINE_MODE_STORAGE_KEY, 'unknown_value');
+      expect(getRecipeEngineMode()).toBe('api');
     });
   });
 

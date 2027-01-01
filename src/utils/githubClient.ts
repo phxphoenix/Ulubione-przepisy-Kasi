@@ -10,6 +10,7 @@ import type {
   VideoPlatform,
 } from '../types/recipe';
 import { withBase } from './paths';
+import { cleanRecipeUrl } from './urlCleaner';
 
 const DIFFICULTY_VALUES: readonly RecipeDifficulty[] = [
   'Łatwy',
@@ -38,6 +39,9 @@ const GITHUB_API_VERSION = '2022-11-28';
 const GITHUB_ACCEPT_V3 = 'application/vnd.github.v3+json';
 
 export const TOKEN_CHANGED_EVENT = 'kasia:token-changed';
+
+export type RecipeEngineMode = 'api' | 'github_actions';
+export const RECIPE_ENGINE_MODE_STORAGE_KEY = 'kasia_recipe_engine_mode';
 
 export type GitHubApiErrorCode =
   | 'NO_TOKEN'
@@ -164,6 +168,32 @@ export function hasGitHubToken(): boolean {
   return getGitHubToken() !== null;
 }
 
+export function getRecipeEngineMode(): RecipeEngineMode {
+  if (!isBrowser()) {
+    return 'api';
+  }
+  try {
+    const raw = window.localStorage.getItem(RECIPE_ENGINE_MODE_STORAGE_KEY);
+    return raw === 'github_actions' ? 'github_actions' : 'api';
+  } catch {
+    return 'api';
+  }
+}
+
+export function setRecipeEngineMode(mode: RecipeEngineMode): RecipeEngineMode {
+  const normalized: RecipeEngineMode =
+    mode === 'github_actions' ? 'github_actions' : 'api';
+  if (!isBrowser()) {
+    return normalized;
+  }
+  try {
+    window.localStorage.setItem(RECIPE_ENGINE_MODE_STORAGE_KEY, normalized);
+  } catch {
+    // Ignore storage errors in restricted private browsing contexts
+  }
+  return normalized;
+}
+
 /**
  * Checks URL query (?token=...) and hash (#token=...) on startup.
  * Persists any discovered token to localStorage, cleans the URL via replaceState,
@@ -236,48 +266,19 @@ export function validateRecipeUrl(rawUrl: string): {
   normalizedUrl?: string;
   error?: string;
 } {
-  const trimmed = rawUrl.trim();
-  if (!trimmed) {
-    return {
-      valid: false,
-      error: 'Wklej adres URL strony z przepisem.',
-    };
-  }
-
-  let parsed: URL;
-  try {
-    parsed = new URL(trimmed);
-  } catch {
+  const cleaned = cleanRecipeUrl(rawUrl);
+  if (!cleaned.valid || !cleaned.normalizedUrl) {
     return {
       valid: false,
       error:
+        cleaned.error ??
         'Nieprawidłowy format adresu URL. Adres musi zaczynać się od https:// lub http://.',
-    };
-  }
-
-  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    return {
-      valid: false,
-      error: 'Obsługiwane są wyłącznie adresy http:// oraz https://.',
-    };
-  }
-
-  const hostname = parsed.hostname;
-  if (
-    !hostname ||
-    !hostname.includes('.') ||
-    hostname.startsWith('.') ||
-    hostname.endsWith('.')
-  ) {
-    return {
-      valid: false,
-      error: 'Podaj pełny adres strony internetowej (np. https://www.kwestiasmaku.com/...).',
     };
   }
 
   return {
     valid: true,
-    normalizedUrl: parsed.toString(),
+    normalizedUrl: cleaned.normalizedUrl,
   };
 }
 
