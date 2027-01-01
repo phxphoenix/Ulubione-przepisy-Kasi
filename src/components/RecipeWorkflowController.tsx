@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Sparkles, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles, X } from 'lucide-react';
 import type { Recipe } from '../types/recipe';
 import { consumeMagicLinkFromUrl } from '../utils/githubClient';
 import {
@@ -32,6 +32,9 @@ export default function RecipeWorkflowController({
   );
   const [modalPrefillUrl, setModalPrefillUrl] = useState('');
   const [pairingNotice, setPairingNotice] = useState<string | null>(null);
+  const [createdRecipeNotice, setCreatedRecipeNotice] = useState<Recipe | null>(
+    null
+  );
   const [activeInstantRecipe, setActiveInstantRecipe] =
     useState<Recipe | null>(null);
   const [isHomePage, setIsHomePage] = useState(true);
@@ -40,6 +43,7 @@ export default function RecipeWorkflowController({
   const activeInstantRecipeSlugRef = useRef<string | null>(null);
   const originalTitleRef = useRef<string>('');
   const pairingTimerRef = useRef<number | null>(null);
+  const createdNoticeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     activeInstantRecipeSlugRef.current = activeInstantRecipe?.slug ?? null;
@@ -80,6 +84,25 @@ export default function RecipeWorkflowController({
       return;
     }
     setActiveInstantRecipe(null);
+  }, []);
+
+  const dismissCreatedRecipeNotice = useCallback(() => {
+    if (createdNoticeTimerRef.current !== null) {
+      window.clearTimeout(createdNoticeTimerRef.current);
+      createdNoticeTimerRef.current = null;
+    }
+    setCreatedRecipeNotice(null);
+  }, []);
+
+  const handleRecipeCreated = useCallback((recipe: Recipe) => {
+    if (createdNoticeTimerRef.current !== null) {
+      window.clearTimeout(createdNoticeTimerRef.current);
+    }
+    setCreatedRecipeNotice(recipe);
+    createdNoticeTimerRef.current = window.setTimeout(() => {
+      setCreatedRecipeNotice(null);
+      createdNoticeTimerRef.current = null;
+    }, 12_000);
   }, []);
 
   // Magic Link detection on app startup + event listeners
@@ -149,6 +172,9 @@ export default function RecipeWorkflowController({
       if (pairingTimerRef.current !== null) {
         window.clearTimeout(pairingTimerRef.current);
       }
+      if (createdNoticeTimerRef.current !== null) {
+        window.clearTimeout(createdNoticeTimerRef.current);
+      }
     };
   }, [closeInstantPreview, openInstantPreview, openModal]);
 
@@ -203,6 +229,48 @@ export default function RecipeWorkflowController({
         </div>
       ) : null}
 
+      {/* Instant Fast-API Recipe Created Toast */}
+      {createdRecipeNotice ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="catalog-item-enter mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C9DBC9] bg-[#EDF3EE] px-4 py-3.5 text-sm font-semibold text-[#3B5542] shadow-sm"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#4A6B53] text-white">
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <span className="truncate">
+              Dodano przepis „{createdRecipeNotice.title}”!
+            </span>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const recipeToOpen = createdRecipeNotice;
+                dismissCreatedRecipeNotice();
+                openInstantPreview(recipeToOpen);
+              }}
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#4A6B53] px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition-all hover:bg-[#3B5542] active:scale-95 touch-manipulation"
+            >
+              <span>Otwórz przepis</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={dismissCreatedRecipeNotice}
+              aria-label="Zamknij powiadomienie o nowym przepisie"
+              className="flex min-h-[36px] min-w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#3B5542]/70 transition-colors hover:bg-[#4A6B53]/10 hover:text-[#3B5542] touch-manipulation"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {/* Non-blocking Live AI Recipe Generation Tracker */}
       <RecipeGenerationTracker
         staticSlugs={staticSlugs}
@@ -229,6 +297,7 @@ export default function RecipeWorkflowController({
         prefillUrl={modalPrefillUrl}
         staticSlugs={staticSlugs}
         showMobileFab
+        onRecipeCreated={handleRecipeCreated}
       />
     </>
   );

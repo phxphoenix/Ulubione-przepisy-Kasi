@@ -17,6 +17,7 @@ jobs:
   generate-recipe:
     name: Generuj przepis przez Agenta AI
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     outputs:
@@ -51,7 +52,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
-          GEMINI_MODELS: "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3-flash,gemini-3.1-flash-lite"
+          GEMINI_MODELS: "gemini-2.5-flash,gemini-2.5-flash-lite"
         run: |
           python scripts/generate_recipe.py --url "$RECIPE_URL"
 
@@ -75,11 +76,14 @@ jobs:
 
       - name: Podsumowanie wygenerowanego przepisu
         if: (!cancelled()) && steps.generate.outputs.recipe_slug != ''
+        env:
+          RECIPE_SLUG: ${{ steps.generate.outputs.recipe_slug }}
+          RECIPE_PATH: ${{ steps.generate.outputs.recipe_path }}
         run: |
           {
             echo "### Dodano nowy przepis"
-            echo "- **Slug:** \`${{ steps.generate.outputs.recipe_slug }}\`"
-            echo "- **Plik:** \`${{ steps.generate.outputs.recipe_path }}\`"
+            printf -- '- **Slug:** `%s`\n' "$RECIPE_SLUG"
+            printf -- '- **Plik:** `%s`\n' "$RECIPE_PATH"
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-gh-pages:
