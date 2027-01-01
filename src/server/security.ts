@@ -9,7 +9,7 @@ import {
   LIMITS,
   LOCALHOST_ORIGIN_RE,
   TIMEOUTS,
-} from './constants';
+} from './constants.js';
 import {
   PipelineError,
   type AuthResult,
@@ -17,7 +17,7 @@ import {
   type FetchFn,
   type SafeFetchOptions,
   type SafeFetchResult,
-} from './types';
+} from './types.js';
 
 const POLISH_CHAR_MAP: Record<string, string> = {
   ą: 'a',

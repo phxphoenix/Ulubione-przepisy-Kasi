@@ -165,4 +165,29 @@ describe('serverRecipeSchema parity with Astro src/schemas/recipe.ts', () => {
       expect(parsed.data.ingredientGroups[0]?.items[1]?.amount).toBeNull();
     }
   });
+
+  it('uses explicit .js extensions on all relative imports in api/ and src/server/ for Vercel Node ESM', () => {
+    const dirs = [
+      path.resolve(process.cwd(), 'api'),
+      path.resolve(process.cwd(), 'src/server'),
+    ];
+    const missingExt: string[] = [];
+
+    for (const dir of dirs) {
+      for (const entry of fs.readdirSync(dir)) {
+        if (!entry.endsWith('.ts')) continue;
+        const fullPath = path.join(dir, entry);
+        const content = fs.readFileSync(fullPath, 'utf8');
+        const matches = content.matchAll(/from\s+['"](\.\.?\/[^'"]+)['"]/g);
+        for (const m of matches) {
+          const spec = m[1];
+          if (!/\.(js|mjs|cjs|json)$/.test(spec)) {
+            missingExt.push(`${path.relative(process.cwd(), fullPath)} -> ${spec}`);
+          }
+        }
+      }
+    }
+
+    expect(missingExt).toEqual([]);
+  });
 });

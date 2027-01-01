@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CATEGORY_NAMES, DIFFICULTY_LEVELS, VIDEO_PLATFORMS } from './constants';
+import { CATEGORY_NAMES, DIFFICULTY_LEVELS, VIDEO_PLATFORMS } from './constants.js';
 
 export const serverRecipeImageSchema = z.object({
   url: z.string().min(1),

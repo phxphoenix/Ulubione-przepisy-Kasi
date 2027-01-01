@@ -9,14 +9,14 @@ import {
   SOCIAL_UI_IMAGE_URL_RE,
   TIMEOUTS,
   WIKIMEDIA_USER_AGENT,
-} from './constants';
-import { logInfo } from './logger';
+} from './constants.js';
+import { logInfo } from './logger.js';
 import {
   isSafeImageFilename,
   readResponseBufferWithLimit,
   safeFetch,
   sanitizeSlug,
-} from './security';
+} from './security.js';
 import {
   PipelineError,
   type DnsLookupFn,
@@ -24,7 +24,7 @@ import {
   type ImageCandidate,
   type PersistedImageAsset,
   type VerifiedImageResult,
-} from './types';
+} from './types.js';
 
 export type SupportedImageFormat = 'png' | 'gif' | 'webp' | 'jpeg';
 

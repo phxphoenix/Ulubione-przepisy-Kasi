@@ -2,8 +2,8 @@ import type {
   AddRecipeApiErrorCode,
   AiProviderName,
   ScrapeStrategy,
-} from '../types/addRecipeApi';
-import type { Recipe, VideoPlatform } from '../types/recipe';
+} from '../types/addRecipeApi.js';
+import type { Recipe, VideoPlatform } from '../types/recipe.js';
 
 export type AuthMethod = 'api_key' | 'github_allowlist' | 'github_repo_push';
 

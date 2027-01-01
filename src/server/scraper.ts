@@ -10,10 +10,10 @@ import {
   NOISE_ANCESTOR_TAGS,
   NOISE_ATTR_RE,
   TIMEOUTS,
-} from './constants';
-import { isValidImageCandidate } from './images';
-import { logInfo } from './logger';
-import { readResponseTextWithLimit, safeFetch } from './security';
+} from './constants.js';
+import { isValidImageCandidate } from './images.js';
+import { logInfo } from './logger.js';
+import { readResponseTextWithLimit, safeFetch } from './security.js';
 import {
   PipelineError,
   type DnsLookupFn,
@@ -21,7 +21,7 @@ import {
   type ImageCandidate,
   type ScrapedPageData,
   type VideoCandidate,
-} from './types';
+} from './types.js';
 
 export interface ExtractedJsonLdResult {
   recipe: Record<string, unknown> | null;

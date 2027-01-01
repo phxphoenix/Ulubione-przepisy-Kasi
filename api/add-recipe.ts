@@ -1,37 +1,37 @@
 import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
-import { callAiWithCascade, hasAnyAiProviderConfigured } from '../src/server/aiCascade';
-import { LIMITS, TIMEOUTS } from '../src/server/constants';
-import { commitRecipeAtomically, fetchExistingRecipeFiles } from '../src/server/githubWriter';
-import { isEphemeralImageUrl, resolveRecipeImages } from '../src/server/images';
-import { logError, logInfo } from '../src/server/logger';
+import { callAiWithCascade, hasAnyAiProviderConfigured } from '../src/server/aiCascade.js';
+import { LIMITS, TIMEOUTS } from '../src/server/constants.js';
+import { commitRecipeAtomically, fetchExistingRecipeFiles } from '../src/server/githubWriter.js';
+import { isEphemeralImageUrl, resolveRecipeImages } from '../src/server/images.js';
+import { logError, logInfo } from '../src/server/logger.js';
 import {
   generateUniqueSlug,
   normalizeRecipeDraft,
   rewritePreviewRecipeImages,
-} from '../src/server/normalizer';
-import { addRecipeRequestSchema, serverRecipeSchema } from '../src/server/recipeSchema';
-import { pruneJsonLdForPrompt, scrapeRecipePage } from '../src/server/scraper';
+} from '../src/server/normalizer.js';
+import { addRecipeRequestSchema, serverRecipeSchema } from '../src/server/recipeSchema.js';
+import { pruneJsonLdForPrompt, scrapeRecipePage } from '../src/server/scraper.js';
 import {
   authorizeRequest,
   buildCorsHeaders,
   readJsonBodyWithLimit,
   validatePublicHttpUrl,
-} from '../src/server/security';
+} from '../src/server/security.js';
 import {
   PipelineError,
   type DnsLookupFn,
   type FetchFn,
   type ScrapedPageData,
-} from '../src/server/types';
+} from '../src/server/types.js';
 import type {
   AddRecipeApiErrorResponse,
   AddRecipeApiSuccessResponse,
   AddRecipeMode,
   ScrapeStrategy,
-} from '../src/types/addRecipeApi';
-import type { Recipe } from '../src/types/recipe';
-import { cleanRecipeUrl } from '../src/utils/urlCleaner';
+} from '../src/types/addRecipeApi.js';
+import type { Recipe } from '../src/types/recipe.js';
+import { cleanRecipeUrl } from '../src/utils/urlCleaner.js';
 
 export interface AddRecipeHandlerDeps {
   env?: NodeJS.ProcessEnv;
