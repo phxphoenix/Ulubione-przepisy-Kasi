@@ -1,12 +1,42 @@
 # Agent AI i automatyzacja przepisów
 
-Za przetwarzanie przepisów w repozytorium odpowiadają dwa skrypty Pythona w katalogu `scripts/`, uruchamiane przez GitHub Actions.
+Za dodawanie przepisów odpowiada przede wszystkim szybki endpoint bezserwerowy **Vercel Serverless Function (`POST /api/add-recipe`)** w TypeScript (`api/add-recipe.ts` + moduły `src/server/*`), natomiast utwardzone skrypty Pythona (`scripts/generate_recipe.py` oraz `scripts/delete_recipe.py`) obsługują awaryjny tryb fallback (`add-recipe.yml`) oraz usuwanie przepisów (`delete-recipe.yml`).
 
 ---
 
-## 1. Dodawanie przepisu (`scripts/generate_recipe.py`)
+## 1. Główna ścieżka: Vercel Serverless `POST /api/add-recipe`
 
-Skrypt wywoływany jest przez workflow `.github/workflows/add-recipe.yml` poleceniem:
+Endpoint działa w środowisku Node.js na platformie Vercel (`maxDuration: 60` s w `vercel.json`) i obsługuje dwa tryby wejścia:
+
+- **`mode: "url"`** — czyszczenie adresu z parametrów śledzących (`fbclid`, `utm_*`, `igsh`, `igshid`, `gclid` itp.) i odzyskiwanie zdublowanych wklejeń (`src/utils/urlCleaner.ts`), a następnie szybki scraping.
+- **`mode: "text"` (Wklej tekst przepisu)** — całkowicie pomija pobieranie stron WWW, przyjmuje wklejony tekst przepisu (`30`–`30 000` znaków) z opcjonalnym `sourceUrl` (domyślnie `https://ulubione-przepisy-kasi.vercel.app/przepis/<slug>`, `sourceDomain: "własny przepis"`).
+
+### Szybki scraping i automatyczne odzyskiwanie po `SCRAPE_BLOCKED` (`src/server/scraper.ts`)
+
+1. **Bezpośrednie pobranie HTML** (`8s` timeout, limit `2 MB`, `facebookexternalhit/1.1` dla domen Facebooka) z parsowaniem `Schema.org Recipe` / `VideoObject` JSON-LD (rozwiązując `@graph` / `@id`), metadanych OpenGraph oraz treści artykułu przez `cheerio`.
+2. **Warunkowe pomijanie `r.jina.ai`**: jeśli bezpośredni HTML dostarczył już poprawny JSON-LD `Recipe` lub bogaty tekst artykułu (`>= 400` znaków) i min. 1 kandydata zdjęcia, `r.jina.ai` **nie jest wywoływane w ogóle** (0 ms narzutu). Gdy bezpośrednie pobranie zawiedzie lub strona zwróci blokadę antybotową, `r.jina.ai` jest odpytywane warunkowo (`10s` timeout, z opcjonalnym `JINA_API_KEY`).
+3. **Wykrywanie blokady (`422 SCRAPE_BLOCKED`)**: strony za Cloudflare lub prywatne posty zwracają ustrukturyzowany kod `SCRAPE_BLOCKED` bez wywoływania modeli AI. `AddRecipeModal.tsx` wyświetla wtedy przycisk jednoklikowego przełączenia na tryb **Wklej tekst przepisu** z zachowaniem adresu źródłowego.
+
+### 4-stopniowa kaskada AI (`src/server/aiCascade.ts`)
+
+| Poziom | Dostawca | Zmienna środowiskowa | Limit czasu i zachowanie |
+| --- | --- | --- | --- |
+| **1 (priorytet)** | Vercel AI Gateway | `AI_GATEWAY_API_KEY` (lub `VERCEL_OIDC_TOKEN`) | Domyślnie `google/gemini-2.5-flash` (`15s`). Błąd HTTP `402` (wyczerpany kredyt \$5), `403`, `429`, `5xx` lub timeout przełącza natychmiast (zero retry/sleep, ~150 ms) na Poziom 2. Opcjonalny kill-switch `AI_GATEWAY_ENABLED=false` pomija ten poziom z narzutem `0 ms`. |
+| **2 (fallback 1)** | OpenRouter Free | `OPENROUTER_API_KEY` | Kaskada darmowych modeli `:free` (`OPENROUTER_MODELS`, domyślnie `google/gemma-4-26b-a4b-it:free`, `google/gemma-3-27b-it:free`, `meta-llama/llama-3.3-70b-instruct:free`, `openrouter/free`), `15s` na próbę. |
+| **3 (fallback 2)** | Groq Cloud | `GROQ_API_KEY` | Szybki model tekstowy (`GROQ_MODEL`, domyślnie `llama-3.3-70b-versatile`), `12s` timeout. |
+| **4 (fallback 3)** | Bezpośrednie Google Gemini API | `GEMINI_API_KEY` | `gemini-2.5-flash` (nagłówek `x-goog-api-key`, `thinkingBudget: 0`), `15s` timeout. |
+
+### Równoległa weryfikacja zdjęć i atomowy commit (`src/server/images.ts`, `src/server/githubWriter.ts`)
+
+- Weryfikacja maksymalnie **6** kandydatów zdjęć odbywa się **równolegle** (`Promise.allSettled`, `4s` na próbę, sprawdzenie magic bytes PNG/GIF/WebP/JPEG i wymiarów `>= 200×200` px).
+- Nietrwałe obrazy CDN (`fbcdn.net`, `cdninstagram.com`, `tiktokcdn*.com` lub parametry `oe=` / `x-expires=`) są pobierane (`<= 5 MB`) i zapisywane w `public/images/recipes/<slug>-main.<ext>` w **tym samym pojedynczym atomowym commicie Git Data API** co `src/content/recipes/<slug>.json`.
+- W przypadku braku zdjęć źródłowych (np. w trybie wklejania tekstu) uruchamiane jest równoległe wyszukiwanie zastępcze (**Wikipedia PageImages**, **Wikimedia Commons**, **Openverse**, budżet `5s`) z bezpiecznym fallbackiem `/favicon.svg`.
+
+---
+
+## 2. Tryb awaryjny GitHub Actions (`scripts/generate_recipe.py`)
+
+Starszy potok Pythona jest zachowany jako utwardzony **fallback Poziomu 2** dla workflow `.github/workflows/add-recipe.yml` (`timeout-minutes: 5` na jobie `generate-recipe`) oraz do wywołań lokalnych:
 
 ```bash
 python scripts/generate_recipe.py --url "<ADRES_URL>"
@@ -38,21 +68,19 @@ Agent nigdy nie zmyśla adresów URL grafik. Proces wyboru zdjęcia składa się
    - Gdy źródło nie zawiera żadnego poprawnego zdjęcia (np. sam tekst w poście), prompt kieruje model LLM na wygenerowanie 3–4 zapytań w polu `imageSearchQueries` (po polsku i angielsku).
    - Skrypt przeszukuje bezkluczowe, publiczne API: **Wikipedia PageImages** (`pl` i `en`), **Wikimedia Commons**, a w razie braku wyników także **Openverse**, filtrując szum (np. mapy, ikony, halloweenowe dynie) i weryfikując rozmiar obrazu.
 
-### 3-poziomowa kaskada AI (`call_ai_with_fallback`)
-
-Każdy poziom przekształca zebrane dane do ścisłego schematu `RecipeSchema` (język polski, jednostki metryczne, brak dygresji blogowych):
+### 3-poziomowa kaskada AI w Pythonie (`call_ai_with_fallback`)
 
 | Poziom | Dostawca | Zmienna środowiskowa | Uwagi techniczne |
 | --- | --- | --- | --- |
-| **1 (priorytet)** | Google Gemini Developer API | `GEMINI_API_KEY` | Kaskada modeli z `GEMINI_MODELS` (domyślnie `gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3-flash,gemini-3.1-flash-lite`), pamięć wyczerpanych modeli, *Throttling Guard* (4.5s dla `lite`, 12.5s dla `flash`), natywny `response_schema` |
-| **2 (fallback 1)** | OpenRouter Free | `OPENROUTER_API_KEY` | Modele darmowe (`openrouter/free`, `google/gemma-3-27b-it:free`, `meta-llama/llama-3.3-70b-instruct:free`, `mistralai/mistral-small-3.1-24b-instruct:free`), limit tekstu artykułu 20 000 znaków |
-| **3 (fallback 2)** | Groq Cloud | `GROQ_API_KEY` | Dynamiczne odkrywanie aktywnych modeli tekstowych (`_get_groq_active_models`) z filtrowaniem modeli audio/vision/guard, kompaktowy prompt (pominięcie tekstu strony, jeśli istnieje JSON-LD, lub limit 6500 znaków) |
+| **1 (priorytet)** | Google Gemini Developer API | `GEMINI_API_KEY` | Domyślna kaskada `GEMINI_MODELS` (`gemini-2.5-flash,gemini-2.5-flash-lite`), timeout HTTP `25 000 ms` (`REQUEST_TIMEOUT_GEMINI_MS`), pamięć wyczerpanych modeli, *Throttling Guard* (4.5s dla `lite`, 12.5s dla `flash`), natywny `response_schema` |
+| **2 (fallback 1)** | OpenRouter Free | `OPENROUTER_API_KEY` | Modele darmowe (`google/gemma-4-26b-a4b-it:free`, `google/gemma-3-27b-it:free`, `meta-llama/llama-3.3-70b-instruct:free`, `openrouter/free`), timeout `25s`, limit tekstu artykułu 20 000 znaków |
+| **3 (fallback 2)** | Groq Cloud | `GROQ_API_KEY` | Dynamiczne odkrywanie aktywnych modeli tekstowych (`_get_groq_active_models`) z filtrowaniem modeli audio/vision/guard, timeout `25s`, kompaktowy prompt (pominięcie tekstu strony, jeśli istnieje JSON-LD, lub limit 6500 znaków) |
 
 Po wygenerowaniu `finalize_recipe` przypisuje unikalny `slug` (`generate_unique_slug`), wymusza dokładnie jedno główne zdjęcie (`isMain: true` na indeksie 0), czyści kroki i grupy składników oraz zapisuje plik `src/content/recipes/<slug>.json`.
 
 ---
 
-## 2. Usuwanie przepisu (`scripts/delete_recipe.py`)
+## 3. Usuwanie przepisu (`scripts/delete_recipe.py`)
 
 Workflow `.github/workflows/delete-recipe.yml` uruchamia:
 

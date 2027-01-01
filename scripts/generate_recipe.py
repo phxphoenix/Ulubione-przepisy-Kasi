@@ -56,9 +56,7 @@ GROQ_MODEL_PRIORITY_KEYWORDS: tuple[str, ...] = (
     "32b",
     "gpt-oss-20b",
 )
-DEFAULT_GEMINI_MODELS = (
-    "gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3-flash,gemini-3.1-flash-lite"
-)
+DEFAULT_GEMINI_MODELS = "gemini-2.5-flash,gemini-2.5-flash-lite"
 GEMINI_MODEL_CASCADE: tuple[str, ...] = tuple(
     model.strip() for model in DEFAULT_GEMINI_MODELS.split(",") if model.strip()
 )
@@ -68,8 +66,9 @@ GEMINI_LITE_THROTTLE_SECONDS = 4.5
 GEMINI_FLASH_THROTTLE_SECONDS = 12.5
 REQUEST_TIMEOUT_HTML = 20
 REQUEST_TIMEOUT_JINA = 25
-REQUEST_TIMEOUT_GROQ = 60.0
-REQUEST_TIMEOUT_OPENROUTER = 60.0
+REQUEST_TIMEOUT_GROQ = 25.0
+REQUEST_TIMEOUT_OPENROUTER = 25.0
+REQUEST_TIMEOUT_GEMINI_MS = 25000
 FULL_PROMPT_TEXT_CHARS = 35000
 OPENROUTER_PROMPT_TEXT_CHARS = 20000
 GROQ_FALLBACK_TEXT_CHARS = 6500
@@ -89,10 +88,10 @@ WIKIMEDIA_USER_AGENT = (
 )
 
 OPENROUTER_FREE_MODELS: tuple[str, ...] = (
-    "openrouter/free",
+    "google/gemma-4-26b-a4b-it:free",
     "google/gemma-3-27b-it:free",
     "meta-llama/llama-3.3-70b-instruct:free",
-    "mistralai/mistral-small-3.1-24b-instruct:free",
+    "openrouter/free",
 )
 
 ALLOWED_CATEGORIES: tuple[str, ...] = (
@@ -2382,7 +2381,14 @@ def resolve_gemini_models(raw_models: Optional[str] = None) -> list[str]:
 
 def _create_gemini_client(gemini_key: str) -> tuple[genai.Client, str]:
     """Always initialize Gemini Developer API client without vertexai=True (free endpoint)."""
-    return genai.Client(api_key=gemini_key), "Google Gemini"
+    try:
+        client = genai.Client(
+            api_key=gemini_key,
+            http_options={"timeout": REQUEST_TIMEOUT_GEMINI_MS},
+        )
+    except TypeError:
+        client = genai.Client(api_key=gemini_key)
+    return client, "Google Gemini"
 
 
 def _is_gemini_auth_error(exc: errors.APIError) -> bool:
