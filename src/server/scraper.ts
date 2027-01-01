@@ -77,9 +77,13 @@ const GENERIC_VIDEO_LINK_TEXT_RE =
   /^(?:instagram|tiktok|youtube|youtu\.be|reel|reels|video|wideo|play(?:\s+video)?|watch(?:\s+(?:now|here|video|on\s+\w+))?|view(?:\s+(?:post|reel|video|on\s+\w+))?|follow(?:\s+us)?|obserwuj|zobacz|kliknij(?:\s+tutaj)?|link)$/i;
 
 const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{6,20}$/;
-const INSTAGRAM_RE = /instagram\.com\/(p|reel|reels|tv)\/([^/?#]+)/i;
-const TIKTOK_VIDEO_RE =
-  /tiktok\.com\/(?:@[^/]+\/video|embed(?:\/v2)?|player\/v1)\/(\d+)/i;
+const INSTAGRAM_PATH_RE = /^\/(p|reel|reels|tv)\/([A-Za-z0-9_-]+)(?:\/|$)/i;
+const TIKTOK_PATH_RE =
+  /^\/(?:(@[A-Za-z0-9._-]+\/video)|embed(?:\/v2)?|player\/v1)\/(\d+)(?:\/|$)/i;
+
+function isSubdomainOrExactHost(hostname: string, domain: string): boolean {
+  return hostname === domain || hostname.endsWith(`.${domain}`);
+}
 
 const MARKDOWN_IMAGE_LINK_RE = /\[!\[[^\]]*\]\([^)]+\)\]\((https?:\/\/[^\s)]+)\)/g;
 const MARKDOWN_IMAGE_RE = /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g;
@@ -226,7 +230,8 @@ export function normalizeVideoUrl(
     return null;
   }
 
-  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+  const rawHost = parsed.hostname.toLowerCase().replace(/\.+$/, '');
+  const host = rawHost.replace(/^www\./, '');
   const pathname = parsed.pathname;
   const title = stripOrUndefined(options.title);
   const source = options.source ?? '';
@@ -276,34 +281,41 @@ export function normalizeVideoUrl(
   }
 
   // Instagram
-  const igMatch = INSTAGRAM_RE.exec(absUrl);
-  if (igMatch) {
-    const rawKind = igMatch[1]!.toLowerCase();
-    const shortcode = igMatch[2]!;
-    const kind = rawKind === 'reels' ? 'reel' : rawKind;
-    return {
-      url: `https://www.instagram.com/${kind}/${shortcode}/`,
-      platform: 'instagram',
-      embedUrl: `https://www.instagram.com/${kind}/${shortcode}/embed`,
-      ...(title ? { title } : {}),
-      source,
-    };
+  if (isSubdomainOrExactHost(rawHost, 'instagram.com')) {
+    const igMatch = INSTAGRAM_PATH_RE.exec(pathname);
+    if (igMatch) {
+      const rawKind = igMatch[1]!.toLowerCase();
+      const shortcode = igMatch[2]!;
+      const kind = rawKind === 'reels' ? 'reel' : rawKind;
+      return {
+        url: `https://www.instagram.com/${kind}/${shortcode}/`,
+        platform: 'instagram',
+        embedUrl: `https://www.instagram.com/${kind}/${shortcode}/embed`,
+        ...(title ? { title } : {}),
+        source,
+      };
+    }
+    return null;
   }
 
   // TikTok
-  const ttMatch = TIKTOK_VIDEO_RE.exec(absUrl);
-  if (ttMatch) {
-    const videoId = ttMatch[1]!;
-    const cleanOriginal = absUrl.includes('/@')
-      ? absUrl.split('?')[0]!
-      : `https://www.tiktok.com/embed/v2/${videoId}`;
-    return {
-      url: cleanOriginal,
-      platform: 'tiktok',
-      embedUrl: `https://www.tiktok.com/embed/v2/${videoId}`,
-      ...(title ? { title } : {}),
-      source,
-    };
+  if (isSubdomainOrExactHost(rawHost, 'tiktok.com')) {
+    const ttMatch = TIKTOK_PATH_RE.exec(pathname);
+    if (ttMatch) {
+      const userVideoPrefix = ttMatch[1];
+      const videoId = ttMatch[2]!;
+      const canonicalUrl = userVideoPrefix
+        ? `https://www.tiktok.com/${userVideoPrefix}/${videoId}`
+        : `https://www.tiktok.com/embed/v2/${videoId}`;
+      return {
+        url: canonicalUrl,
+        platform: 'tiktok',
+        embedUrl: `https://www.tiktok.com/embed/v2/${videoId}`,
+        ...(title ? { title } : {}),
+        source,
+      };
+    }
+    return null;
   }
 
   // Direct MP4
@@ -1063,12 +1075,11 @@ export function extractVideoCandidates(
 
 function extractCleanArticleText($: cheerio.CheerioAPI): string {
   const root = findArticleRoot($);
-  const rootHtml = root ? $.html(root) : $.html();
-  const $clone = cheerio.load(rootHtml);
+  const $root: cheerio.Cheerio<AnyNode> = root ? $(root).clone() : $.root().clone();
 
-  $clone('script, style, noscript, svg, nav, footer, aside, iframe, form').remove();
+  $root.find('script, style, noscript, svg, nav, footer, aside, iframe, form').remove();
 
-  $clone('*').each((_, node) => {
+  $root.find('*').each((_, node) => {
     if (!isElementNode(node)) {
       return;
     }
@@ -1077,11 +1088,11 @@ function extractCleanArticleText($: cheerio.CheerioAPI): string {
       return;
     }
     if (isNoiseElement(node)) {
-      $clone(node).remove();
+      $(node).remove();
     }
   });
 
-  const rawText = $clone.root().text();
+  const rawText = $root.text();
   const lines = rawText
     .split(/\r?\n/)
     .map((line) => line.replace(/[ \t]+/g, ' ').trim())

@@ -8,6 +8,7 @@ import {
   TIMEOUTS,
 } from './constants';
 import { aiRecipeDraftSchema, type AiRecipeDraft } from './recipeSchema';
+import { readResponseTextWithLimit } from './security';
 import {
   PipelineError,
   type AiAttemptTelemetry,
@@ -16,6 +17,18 @@ import {
   type ImageCandidate,
   type VideoCandidate,
 } from './types';
+
+const MAX_AI_RESPONSE_BYTES = 512 * 1024;
+const UNTRUSTED_CLOSE_TAG_RE = /<\/\s*UNTRUSTED_RECIPE_SOURCE\s*>/gi;
+
+function stripUntrustedCloseTag(text: string): string {
+  let cleaned = text;
+  while (UNTRUSTED_CLOSE_TAG_RE.test(cleaned)) {
+    UNTRUSTED_CLOSE_TAG_RE.lastIndex = 0;
+    cleaned = cleaned.replace(UNTRUSTED_CLOSE_TAG_RE, '');
+  }
+  return cleaned;
+}
 
 export interface RecipePromptInput {
   mode: 'url' | 'text';
@@ -127,11 +140,11 @@ function formatVideoCandidates(candidates: readonly VideoCandidate[] | undefined
 
 function buildSourceContent(input: RecipePromptInput, maxSourceChars: number): string {
   if (input.mode === 'text') {
-    return (input.recipeText ?? '').trim().slice(0, maxSourceChars);
+    return stripUntrustedCloseTag((input.recipeText ?? '').trim()).slice(0, maxSourceChars);
   }
 
   if (input.jsonLdRecipe && Object.keys(input.jsonLdRecipe).length > 0) {
-    const serialized = JSON.stringify(input.jsonLdRecipe);
+    const serialized = stripUntrustedCloseTag(JSON.stringify(input.jsonLdRecipe));
     const jsonCap = Math.min(LIMITS.maxJsonLdPromptChars, maxSourceChars);
     return `Schema.org Recipe JSON-LD:\n${serialized.slice(0, jsonCap)}`;
   }
@@ -147,7 +160,7 @@ function buildSourceContent(input: RecipePromptInput, maxSourceChars: number): s
     parts.push(`Treść strony:\n${input.articleText.trim()}`);
   }
   const htmlCap = Math.min(LIMITS.maxHtmlPromptChars, maxSourceChars);
-  return parts.join('\n\n').slice(0, htmlCap);
+  return stripUntrustedCloseTag(parts.join('\n\n')).slice(0, htmlCap);
 }
 
 export function buildRecipePrompt(
@@ -348,6 +361,7 @@ async function runOpenAiCompatibleAttempt(params: {
     });
 
     if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
       return {
         ok: false,
         telemetry: {
@@ -362,15 +376,19 @@ async function runOpenAiCompatibleAttempt(params: {
 
     let json: unknown;
     try {
-      json = await response.json();
-    } catch {
+      const rawText = await readResponseTextWithLimit(response, MAX_AI_RESPONSE_BYTES);
+      json = JSON.parse(rawText);
+    } catch (err) {
       return {
         ok: false,
         telemetry: {
           provider: params.provider,
           model: params.model,
           status: response.status,
-          error: 'invalid_response_json',
+          error:
+            err instanceof PipelineError && err.code === 'PAYLOAD_TOO_LARGE'
+              ? 'response_too_large'
+              : 'invalid_response_json',
           durationMs: Math.max(0, params.now() - startedAt),
         },
       };
@@ -457,6 +475,7 @@ async function runGeminiAttempt(params: {
     });
 
     if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
       return {
         ok: false,
         telemetry: {
@@ -471,15 +490,19 @@ async function runGeminiAttempt(params: {
 
     let json: unknown;
     try {
-      json = await response.json();
-    } catch {
+      const rawText = await readResponseTextWithLimit(response, MAX_AI_RESPONSE_BYTES);
+      json = JSON.parse(rawText);
+    } catch (err) {
       return {
         ok: false,
         telemetry: {
           provider: 'gemini',
           model: params.model,
           status: response.status,
-          error: 'invalid_response_json',
+          error:
+            err instanceof PipelineError && err.code === 'PAYLOAD_TOO_LARGE'
+              ? 'response_too_large'
+              : 'invalid_response_json',
           durationMs: Math.max(0, params.now() - startedAt),
         },
       };

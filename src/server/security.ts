@@ -41,7 +41,27 @@ const POLISH_CHAR_MAP: Record<string, string> = {
 };
 
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const CROSS_ORIGIN_CREDENTIAL_HEADERS = new Set([
+  'authorization',
+  'proxy-authorization',
+  'cookie',
+  'x-api-key',
+  'x-goog-api-key',
+]);
+const REFERER_HEADERS = new Set(['referer']);
+const BODY_HEADERS = new Set(['content-type', 'content-length']);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function deleteHeadersCaseInsensitive(
+  headers: Record<string, string>,
+  names: ReadonlySet<string>
+): void {
+  for (const key of Object.keys(headers)) {
+    if (names.has(key.toLowerCase())) {
+      delete headers[key];
+    }
+  }
+}
 const SAFE_IMAGE_FILENAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpg|jpeg|png|webp|gif)$/;
 
 const IPV4_BLOCKED_CIDRS: ReadonlyArray<readonly [number, number]> = [
@@ -201,6 +221,11 @@ export function isBlockedIp(ip: string): boolean {
     return true;
   }
 
+  // 2001::/32 (Teredo tunneling)
+  if (g[0] === 0x2001 && g[1] === 0x0000) {
+    return true;
+  }
+
   // 2001:db8::/32 (documentation)
   if (g[0] === 0x2001 && g[1] === 0x0db8) {
     return true;
@@ -263,7 +288,8 @@ export function isAllowedOrigin(
   if (!trimmed || trimmed === '*') {
     return false;
   }
-  if (LOCALHOST_ORIGIN_RE.test(trimmed)) {
+  const isProduction = (env.VERCEL_ENV ?? '').trim().toLowerCase() === 'production';
+  if (!isProduction && LOCALHOST_ORIGIN_RE.test(trimmed)) {
     return true;
   }
   return getAllowedOrigins(env).has(trimmed);
@@ -568,6 +594,11 @@ export async function safeFetch(
   const maxRedirects = options.maxRedirects ?? LIMITS.maxRedirects;
   const timeoutMs = options.timeoutMs ?? TIMEOUTS.directFetchMs;
   let currentUrl = rawUrl;
+  let currentMethod = options.method ?? 'GET';
+  let currentBody = options.body;
+  const currentHeaders: Record<string, string> | undefined = options.headers
+    ? { ...options.headers }
+    : undefined;
   let redirectCount = 0;
 
   while (true) {
@@ -576,9 +607,9 @@ export async function safeFetch(
     });
 
     const response = await fetchImpl(validatedUrl.toString(), {
-      method: options.method ?? 'GET',
-      headers: options.headers,
-      body: options.body,
+      method: currentMethod,
+      headers: currentHeaders ? { ...currentHeaders } : undefined,
+      body: currentBody,
       redirect: 'manual',
       signal: AbortSignal.timeout(timeoutMs),
     });
@@ -613,8 +644,9 @@ export async function safeFetch(
       });
     }
 
+    let nextUrl: URL;
     try {
-      currentUrl = new URL(location, validatedUrl).toString();
+      nextUrl = new URL(location, validatedUrl);
     } catch {
       throw new PipelineError({
         status: 400,
@@ -622,6 +654,29 @@ export async function safeFetch(
         message: 'Serwer zwrócił nieprawidłowy adres przekierowania.',
       });
     }
+
+    if (currentHeaders) {
+      if (nextUrl.origin !== validatedUrl.origin) {
+        deleteHeadersCaseInsensitive(currentHeaders, CROSS_ORIGIN_CREDENTIAL_HEADERS);
+      }
+      if (validatedUrl.protocol === 'https:' && nextUrl.protocol === 'http:') {
+        deleteHeadersCaseInsensitive(currentHeaders, REFERER_HEADERS);
+      }
+    }
+
+    if (
+      (response.status === 301 || response.status === 302 || response.status === 303) &&
+      currentMethod !== 'GET' &&
+      currentMethod !== 'HEAD'
+    ) {
+      currentMethod = 'GET';
+      currentBody = undefined;
+      if (currentHeaders) {
+        deleteHeadersCaseInsensitive(currentHeaders, BODY_HEADERS);
+      }
+    }
+
+    currentUrl = nextUrl.toString();
   }
 }
 

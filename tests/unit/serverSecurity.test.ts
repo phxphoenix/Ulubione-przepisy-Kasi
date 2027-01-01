@@ -32,6 +32,21 @@ describe('server security primitives', () => {
       ).toBe(true);
     });
 
+    it('rejects localhost and 127.0.0.1 origins when VERCEL_ENV=production', () => {
+      expect(
+        isAllowedOrigin('http://localhost:4321', { VERCEL_ENV: 'production' })
+      ).toBe(false);
+      expect(
+        isAllowedOrigin('http://127.0.0.1:3000', { VERCEL_ENV: 'production' })
+      ).toBe(false);
+      expect(
+        isAllowedOrigin('http://localhost:4321', { VERCEL_ENV: 'preview' })
+      ).toBe(true);
+      expect(
+        isAllowedOrigin('http://localhost:4321', { VERCEL_ENV: 'development' })
+      ).toBe(true);
+    });
+
     it('rejects untrusted origins and never allows wildcard *', () => {
       expect(isAllowedOrigin('https://evil.example')).toBe(false);
       expect(isAllowedOrigin('https://phxphoenix.github.io.evil.com')).toBe(false);
@@ -214,6 +229,8 @@ describe('server security primitives', () => {
         'fe80::1%eth0',
         'ff02::1',
         '2001:db8::1',
+        '2001:0000:4136:e378:8000:63bf:3fff:fdd2',
+        '2001::1',
         '::ffff:127.0.0.1',
         '::ffff:7f00:1',
         '::ffff:169.254.169.254',
@@ -301,6 +318,105 @@ describe('server security primitives', () => {
         code: 'BLOCKED_URL',
       });
       expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('preserves Authorization on same-origin redirects and strips credentials on cross-origin redirects', async () => {
+      const seenHeaders: Array<{ url: string; headers: Headers }> = [];
+      const fetchMock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+        const target = String(url);
+        seenHeaders.push({ url: target, headers: new Headers(init?.headers) });
+        if (target === 'https://origin-a.example.com/start') {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: 'https://origin-a.example.com/same-origin' },
+          });
+        }
+        if (target === 'https://origin-a.example.com/same-origin') {
+          return new Response(null, {
+            status: 307,
+            headers: { Location: 'https://origin-b.example.com/cross-origin' },
+          });
+        }
+        return new Response('done', { status: 200 });
+      });
+
+      const res = await safeFetch('https://origin-a.example.com/start', {
+        headers: {
+          Authorization: 'Bearer secret-token',
+          'Proxy-Authorization': 'Basic proxy-secret',
+          Cookie: 'session=abc123',
+          'x-api-key': 'api-key-secret',
+          'x-goog-api-key': 'goog-key-secret',
+          Accept: 'text/plain',
+        },
+        fetchImpl: fetchMock,
+        dnsLookup: async () => [{ address: '93.184.216.34', family: 4 }],
+      });
+
+      expect(res.response.status).toBe(200);
+      expect(seenHeaders).toHaveLength(3);
+
+      // Same-origin hop preserves credential headers
+      expect(seenHeaders[1]?.headers.get('authorization')).toBe('Bearer secret-token');
+      expect(seenHeaders[1]?.headers.get('cookie')).toBe('session=abc123');
+
+      // Cross-origin hop strips all sensitive credential headers while keeping non-sensitive ones
+      const cross = seenHeaders[2]!.headers;
+      expect(cross.get('authorization')).toBeNull();
+      expect(cross.get('proxy-authorization')).toBeNull();
+      expect(cross.get('cookie')).toBeNull();
+      expect(cross.get('x-api-key')).toBeNull();
+      expect(cross.get('x-goog-api-key')).toBeNull();
+      expect(cross.get('accept')).toBe('text/plain');
+    });
+
+    it('strips Referer on https-to-http downgrade redirects and converts POST to GET on 301/302/303', async () => {
+      const seenCalls: Array<{
+        url: string;
+        method: string;
+        headers: Headers;
+        body: BodyInit | null | undefined;
+      }> = [];
+
+      const fetchMock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+        const target = String(url);
+        seenCalls.push({
+          url: target,
+          method: init?.method ?? 'GET',
+          headers: new Headers(init?.headers),
+          body: init?.body,
+        });
+        if (target === 'https://origin-a.example.com/submit') {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: 'http://origin-a.example.com/landing' },
+          });
+        }
+        return new Response('ok', { status: 200 });
+      });
+
+      const res = await safeFetch('https://origin-a.example.com/submit', {
+        method: 'POST',
+        headers: {
+          Referer: 'https://origin-a.example.com/form',
+          'Content-Type': 'application/json',
+          'Content-Length': '12',
+          Authorization: 'Bearer secret-token',
+        },
+        body: '{"ok":true}',
+        fetchImpl: fetchMock,
+        dnsLookup: async () => [{ address: '93.184.216.34', family: 4 }],
+      });
+
+      expect(res.response.status).toBe(200);
+      expect(seenCalls).toHaveLength(2);
+      const redirected = seenCalls[1]!;
+      expect(redirected.method).toBe('GET');
+      expect(redirected.body).toBeUndefined();
+      expect(redirected.headers.get('content-type')).toBeNull();
+      expect(redirected.headers.get('content-length')).toBeNull();
+      expect(redirected.headers.get('referer')).toBeNull();
+      expect(redirected.headers.get('authorization')).toBeNull();
     });
 
     it('follows valid public redirects up to maxRedirects and fails if exceeded', async () => {
@@ -414,6 +530,9 @@ describe('server security primitives', () => {
           xGoogApiKey: 'AIzaSyDummyKey1234567890',
           safeField: 'visible',
           leakedHeader: 'Bearer supersecrettoken',
+          leakedJwt: 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ2ZXJjZWwtb2lkYyJ9.signaturePart12345',
+          leakedJina: 'jina_1234567890abcdef',
+          assignedJina: 'key=jina_1234567890abcdef',
         },
       }) as Record<string, unknown>;
 
@@ -425,6 +544,9 @@ describe('server security primitives', () => {
       expect(redacted.password).toBe('[REDACTED]');
       expect((redacted.nested as Record<string, unknown>).safeField).toBe('visible');
       expect((redacted.nested as Record<string, unknown>).leakedHeader).toBe('[REDACTED]');
+      expect((redacted.nested as Record<string, unknown>).leakedJwt).toBe('[REDACTED]');
+      expect((redacted.nested as Record<string, unknown>).leakedJina).toBe('[REDACTED]');
+      expect((redacted.nested as Record<string, unknown>).assignedJina).toBe('[REDACTED]');
 
       logInfo('recipe_generated', {
         requestId: 'req-1',

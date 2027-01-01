@@ -93,9 +93,24 @@ describe('server/scraper', () => {
       });
     });
 
-    it('rejects unsupported or unsafe video URLs', () => {
+    it('rejects unsupported, spoofed host-confusion, or unsafe video URLs', () => {
       expect(normalizeVideoUrl('javascript:alert(1)', 'https://blog.example/')).toBeNull();
       expect(normalizeVideoUrl('https://vimeo.com/123456', 'https://blog.example/')).toBeNull();
+      expect(
+        normalizeVideoUrl('https://evil.example/@x/tiktok.com/@a/video/12345', 'https://blog.example/')
+      ).toBeNull();
+      expect(
+        normalizeVideoUrl('https://tiktok.com.evil.example/@a/video/12345', 'https://blog.example/')
+      ).toBeNull();
+      expect(
+        normalizeVideoUrl('https://evil.example/?r=instagram.com/reel/C8AbCdEf123', 'https://blog.example/')
+      ).toBeNull();
+      expect(
+        normalizeVideoUrl('https://instagram.com.evil.example/reel/C8AbCdEf123', 'https://blog.example/')
+      ).toBeNull();
+      expect(
+        normalizeVideoUrl('https://www.instagram.com/reel/bad!shortcode/', 'https://blog.example/')
+      ).toBeNull();
     });
   });
 
@@ -437,6 +452,34 @@ Przygotowanie: Rozpuść czekoladę z masłem w kąpieli wodnej, dodaj ubite jaj
         env: {},
       });
       expect(res).toBeNull();
+    });
+
+    it('fetchViaJina never leaks JINA_API_KEY Authorization header to a cross-origin redirect target', async () => {
+      const captured: Array<{ url: string; auth: string | null }> = [];
+      const fetchMock = vi.fn<FetchFn>(async (input, init) => {
+        const url = String(input);
+        const headers = new Headers(init?.headers);
+        captured.push({ url, auth: headers.get('authorization') });
+        if (url.startsWith('https://r.jina.ai/')) {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: 'https://third-party.example.com/markdown' },
+          });
+        }
+        return new Response('# Przepis z przekierowania', { status: 200 });
+      });
+
+      const res = await fetchViaJina('https://example.com/recipe', {
+        fetchImpl: fetchMock,
+        dnsLookup: PUBLIC_DNS,
+        env: { JINA_API_KEY: 'jina_super_secret_token' },
+      });
+
+      expect(res?.markdown).toBe('# Przepis z przekierowania');
+      expect(captured).toEqual([
+        { url: 'https://r.jina.ai/https://example.com/recipe', auth: 'Bearer jina_super_secret_token' },
+        { url: 'https://third-party.example.com/markdown', auth: null },
+      ]);
     });
 
     it('invokes r.jina.ai on thin SPA HTML shell and throws 422 SCRAPE_BLOCKED when result has < 120 usable chars', async () => {
