@@ -1,0 +1,113 @@
+{
+  "id": "ciastka-francuskie-z-feta-i-zurawina",
+  "slug": "ciastka-francuskie-z-feta-i-zurawina",
+  "title": "Ciastka francuskie z fetą i żurawiną",
+  "summary": "Szybkie i efektowne ciastka z ciasta francuskiego z kremowym nadzieniem z fety i serka śmietankowego, udekorowane żurawiną, miodem i rozmarynem. Idealne na przekąskę na każdą okazję.",
+  "category": "Sałatki i przekąski",
+  "tags": [
+    "ciasto francuskie",
+    "feta",
+    "żurawina",
+    "przekąska",
+    "sylwester"
+  ],
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 20,
+  "totalTimeMinutes": 35,
+  "servings": 10,
+  "difficulty": "Łatwy",
+  "images": [
+    {
+      "url": "/images/recipes/ciastka-francuskie-z-feta-i-zurawina-main.jpg",
+      "caption": "Ciastka francuskie z fetą i żurawiną",
+      "isMain": true
+    }
+  ],
+  "videos": [],
+  "ingredientGroups": [
+    {
+      "items": [
+        {
+          "name": "Ser feta",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Serek śmietankowy",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "name": "Ciasto francuskie",
+          "amount": 300,
+          "unit": "g"
+        },
+        {
+          "name": "Jajko",
+          "amount": 1
+        },
+        {
+          "name": "Sezam",
+          "amount": 10,
+          "unit": "g"
+        },
+        {
+          "name": "Konfitura z żurawiny",
+          "amount": 75,
+          "unit": "g"
+        },
+        {
+          "name": "Miód",
+          "amount": 24,
+          "unit": "g"
+        },
+        {
+          "name": "Rozmaryn",
+          "amount": null,
+          "notes": "świeży"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Przygotowanie nadzienia",
+      "instruction": "W misce dokładnie wymieszaj ser feta z serkiem śmietankowym, aż uzyskasz jednolitą masę.",
+      "tip": "Upewnij się, że serek śmietankowy jest w temperaturze pokojowej, aby łatwiej połączył się z fetą."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Formowanie ciastek",
+      "instruction": "Ciasto francuskie rozwiń i na jednej połowie równomiernie rozsmaruj przygotowane nadzienie. Przykryj drugą połową ciasta. Następnie pokrój ciasto w podłużne paski.",
+      "tip": "Paski powinny mieć około 1,5-2 cm szerokości, aby łatwo było je skręcać."
+    },
+    {
+      "stepNumber": 3,
+      "title": "Skręcanie i układanie",
+      "instruction": "Każdy pasek ciasta chwyć obiema rękami, delikatnie skręć, a następnie zwiń w kształt gniazdka. Ułóż gniazdka na blasze wyłożonej papierem do pieczenia.",
+      "tip": "Nie skręcaj zbyt mocno, aby ciasto nie pękło podczas pieczenia."
+    },
+    {
+      "stepNumber": 4,
+      "title": "Pieczenie",
+      "instruction": "Roztrzep jajko i posmaruj nim wierzch każdego ciastka, a następnie posyp sezamem. Piecz w piekarniku nagrzanym do 180°C przez około 20 minut, aż ciastka będą złociste.",
+      "tip": "Obserwuj ciastka podczas pieczenia, czas może się różnić w zależności od piekarnika."
+    },
+    {
+      "stepNumber": 5,
+      "title": "Dekoracja i podanie",
+      "instruction": "Upieczone ciastka pozostaw do ostygnięcia. Przed podaniem udekoruj każde ciastko odrobiną konfitury z żurawiny, polej miodem i posyp świeżym rozmarynem.",
+      "tip": "Świeży rozmaryn doda aromatu i elegancji. Możesz też użyć suszonego, ale w mniejszej ilości."
+    }
+  ],
+  "chefTips": [
+    "Ciastka najlepiej smakują świeże, ale można je przechowywać w szczelnym pojemniku przez 1-2 dni.",
+    "Zamiast konfitury z żurawiny możesz użyć innych owocowych dodatków, np. dżemu figowego lub powideł śliwkowych.",
+    "Dla bardziej wyrazistego smaku, do nadzienia można dodać szczyptę świeżo mielonego pieprzu."
+  ],
+  "sourceUrl": "https://www.facebook.com/share/r/1CgPaTmjSR/",
+  "sourceDomain": "facebook.com",
+  "originalLanguage": "pl",
+  "createdAt": "2027-01-01T18:17:35.971Z"
+}
