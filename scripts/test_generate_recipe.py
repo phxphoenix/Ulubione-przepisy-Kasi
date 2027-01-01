@@ -621,5 +621,56 @@ class TestJinaAuthHeaders(unittest.TestCase):
             self.assertIsNone(res)
 
 
+class TestHardenedDefaultsAndTimeouts(unittest.TestCase):
+    def test_default_gemini_models_are_valid_25_flash_variants(self) -> None:
+        self.assertEqual(
+            gr.DEFAULT_GEMINI_MODELS,
+            "gemini-2.5-flash,gemini-2.5-flash-lite",
+        )
+        self.assertEqual(
+            gr.GEMINI_MODEL_CASCADE,
+            ("gemini-2.5-flash", "gemini-2.5-flash-lite"),
+        )
+        self.assertEqual(
+            gr.resolve_gemini_models(""),
+            ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+        )
+        for model in gr.GEMINI_MODEL_CASCADE:
+            self.assertFalse(model.startswith("gemini-3"))
+
+    def test_openrouter_free_models_include_gemma4_and_core_fallbacks(self) -> None:
+        self.assertIn("google/gemma-4-26b-a4b-it:free", gr.OPENROUTER_FREE_MODELS)
+        self.assertIn("openrouter/free", gr.OPENROUTER_FREE_MODELS)
+        self.assertIn("google/gemma-3-27b-it:free", gr.OPENROUTER_FREE_MODELS)
+        self.assertIn("meta-llama/llama-3.3-70b-instruct:free", gr.OPENROUTER_FREE_MODELS)
+
+    def test_request_timeouts_are_bounded_to_30s_or_less(self) -> None:
+        self.assertGreater(gr.REQUEST_TIMEOUT_GROQ, 0)
+        self.assertLessEqual(gr.REQUEST_TIMEOUT_GROQ, 30.0)
+        self.assertGreater(gr.REQUEST_TIMEOUT_OPENROUTER, 0)
+        self.assertLessEqual(gr.REQUEST_TIMEOUT_OPENROUTER, 30.0)
+        self.assertGreater(gr.REQUEST_TIMEOUT_GEMINI_MS, 0)
+        self.assertLessEqual(gr.REQUEST_TIMEOUT_GEMINI_MS, 30000)
+
+    def test_create_gemini_client_passes_timeout_and_handles_legacy_mock(self) -> None:
+        fake_client = mock.MagicMock()
+        with mock.patch.object(gr.genai, "Client", return_value=fake_client) as client_mock:
+            client, label = gr._create_gemini_client("secret-key")
+        self.assertIs(client, fake_client)
+        self.assertEqual(label, "Google Gemini")
+        client_mock.assert_called_once_with(
+            api_key="secret-key",
+            http_options={"timeout": gr.REQUEST_TIMEOUT_GEMINI_MS},
+        )
+
+        def legacy_only_api_key(*, api_key: str) -> object:
+            return fake_client
+
+        with mock.patch.object(gr.genai, "Client", side_effect=legacy_only_api_key):
+            client_fallback, label_fallback = gr._create_gemini_client("secret-key")
+        self.assertIs(client_fallback, fake_client)
+        self.assertEqual(label_fallback, "Google Gemini")
+
+
 if __name__ == "__main__":
     unittest.main()
