@@ -1,12 +1,12 @@
-import type { Recipe } from '../types/recipe';
-import { GITHUB_REPO, JINA_USER_AGENT, TIMEOUTS } from './constants';
-import { isSafeImageFilename, isValidSlug } from './security';
+import type { Recipe } from '../types/recipe.js';
+import { GITHUB_REPO, JINA_USER_AGENT, TIMEOUTS } from './constants.js';
+import { isSafeImageFilename, isValidSlug } from './security.js';
 import {
   PipelineError,
   type CommitRecipeResult,
   type FetchFn,
   type PersistedImageAsset,
-} from './types';
+} from './types.js';
 
 export interface GithubRepoConfig {
   owner?: string;

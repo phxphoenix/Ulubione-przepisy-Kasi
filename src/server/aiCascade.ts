@@ -6,9 +6,9 @@ import {
   LIMITS,
   SYSTEM_INSTRUCTION,
   TIMEOUTS,
-} from './constants';
-import { aiRecipeDraftSchema, type AiRecipeDraft } from './recipeSchema';
-import { readResponseTextWithLimit } from './security';
+} from './constants.js';
+import { aiRecipeDraftSchema, type AiRecipeDraft } from './recipeSchema.js';
+import { readResponseTextWithLimit } from './security.js';
 import {
   PipelineError,
   type AiAttemptTelemetry,
@@ -16,7 +16,7 @@ import {
   type FetchFn,
   type ImageCandidate,
   type VideoCandidate,
-} from './types';
+} from './types.js';
 
 const MAX_AI_RESPONSE_BYTES = 512 * 1024;
 const UNTRUSTED_CLOSE_TAG_RE = /<\/\s*UNTRUSTED_RECIPE_SOURCE\s*>/gi;

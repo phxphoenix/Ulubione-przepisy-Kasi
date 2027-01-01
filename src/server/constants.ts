@@ -1,4 +1,4 @@
-import { TRACKING_QUERY_PARAMS } from '../utils/urlCleaner';
+import { TRACKING_QUERY_PARAMS } from '../utils/urlCleaner.js';
 
 export { TRACKING_QUERY_PARAMS };
 

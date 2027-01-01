@@ -6,16 +6,16 @@ import type {
   RecipeImage,
   RecipeStep,
   RecipeVideo,
-} from '../types/recipe';
+} from '../types/recipe.js';
 import {
   CATEGORY_NAMES,
   DIFFICULTY_LEVELS,
   GITHUB_REPO,
   LIMITS,
-} from './constants';
-import { aiRecipeDraftSchema, type AiRecipeDraft } from './recipeSchema';
-import { isSafeImageFilename, sanitizeSlug } from './security';
-import { PipelineError, type VideoCandidate } from './types';
+} from './constants.js';
+import { aiRecipeDraftSchema, type AiRecipeDraft } from './recipeSchema.js';
+import { isSafeImageFilename, sanitizeSlug } from './security.js';
+import { PipelineError, type VideoCandidate } from './types.js';
 
 type CategoryName = (typeof CATEGORY_NAMES)[number];
 
